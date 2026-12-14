@@ -7,7 +7,6 @@ use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderAssignedStaff;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 class PurchaseOrderAssignedStaffController extends Controller
 {
@@ -32,13 +31,12 @@ class PurchaseOrderAssignedStaffController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request, PurchaseOrder $purchaseOrder)
     {
         if (+$purchaseOrder->status->id === 3) {
-            abort(422, 'Cannot assign staff. Purchase order status is ' . $purchaseOrder->status->name);
+            abort(422, 'Cannot assign staff. Purchase order status is '.$purchaseOrder->status->name);
         }
 
         $user = User::where('biometric_id', '=', $request->input('biometric_id'))->first();
@@ -51,30 +49,29 @@ class PurchaseOrderAssignedStaffController extends Controller
 
         return response()->noContent();
     }
-    
+
     public function update(Request $request, PurchaseOrder $purchaseOrder, PurchaseOrderAssignedStaff $purchaseOrderAssignedStaff)
     {
         if ($purchaseOrder->assignedStaff->where('pivot.id', $purchaseOrderAssignedStaff->id)->isEmpty()) {
-			abort(422, 'Staff is not assigned to purchase order.');
-		}
-		
-		$attributes = $request->only(['include_deliveries_for_pay_periods']);
-		$purchaseOrderAssignedStaff->fill($attributes);
-		$purchaseOrderAssignedStaff->save();
-        
+            abort(422, 'Staff is not assigned to purchase order.');
+        }
+
+        $attributes = $request->only(['include_deliveries_for_pay_periods']);
+        $purchaseOrderAssignedStaff->fill($attributes);
+        $purchaseOrderAssignedStaff->save();
+
         return response()->noContent();
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\PurchaseOrderAssignedStaff  $purchaseOrderAssignedStaff
      * @return \Illuminate\Http\Response
      */
     public function destroy(PurchaseOrder $purchaseOrder, PurchaseOrderAssignedStaff $purchaseOrderAssignedStaff)
     {
         if (+$purchaseOrder->status->id === 3) {
-            abort(422, 'Cannot delete assigned staff. Purchase order status is ' . $purchaseOrder->status->name);
+            abort(422, 'Cannot delete assigned staff. Purchase order status is '.$purchaseOrder->status->name);
         }
 
         if ($purchaseOrderAssignedStaff->purchase_order_id == $purchaseOrder->id) {

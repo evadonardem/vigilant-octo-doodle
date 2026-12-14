@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class StoreAttendanceLogOverrideRequest extends FormRequest
 {
@@ -27,7 +26,7 @@ class StoreAttendanceLogOverrideRequest extends FormRequest
     {
         $rules = ['override_reason' => 'required'];
 
-        if (!$request->route('attendance_log')) {
+        if (! $request->route('attendance_log')) {
             $rules['override_date'] = 'required';
             $rules['role'] = 'required';
         }

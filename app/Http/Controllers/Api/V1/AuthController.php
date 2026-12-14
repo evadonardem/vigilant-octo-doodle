@@ -2,15 +2,14 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ChangePasswordRequest;
+use App\ZKLib\ZKLibrary;
+use Dingo\Api\Routing\Helpers;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use JWTAuth;
 use PHPOpenSourceSaver\JWTAuth\Exceptions\JWTException;
-use Dingo\Api\Routing\Helpers;
-use App\ZKLib\ZKLibrary;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -28,7 +27,7 @@ class AuthController extends Controller
         $credentials = request(['biometric_id', 'password']);
 
         try {
-            if (!$token = JWTAuth::attempt($credentials)) {
+            if (! $token = JWTAuth::attempt($credentials)) {
                 return response()->json(['error' => 'Unauthorized'], 401);
             }
         } catch (JWTException $e) {

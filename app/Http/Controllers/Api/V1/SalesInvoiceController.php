@@ -24,7 +24,7 @@ class SalesInvoiceController extends Controller
         $search = $request->input('search') ?? [];
         $start = $request->input('start') ?? 0;
         $perPage = $request->input('length') ?? 10;
-        $page = ($start/$perPage) + 1;
+        $page = ($start / $perPage) + 1;
 
         Paginator::currentPageResolver(function () use ($page) {
             return $page;
@@ -34,12 +34,12 @@ class SalesInvoiceController extends Controller
             ->orderBy('to', 'desc')
             ->with('category');
 
-        if ($search && !empty($search['value'])) {
+        if ($search && ! empty($search['value'])) {
             $searchTerm = $search['value'];
             $salesInvoices = $salesInvoices->where(function ($query) use ($searchTerm) {
                 $query
-                    ->orWhere('booklet_no', 'like', '%' . $searchTerm . '%')
-                    ->orWhere('invoice_no', 'like', '%' . $searchTerm . '%');
+                    ->orWhere('booklet_no', 'like', '%'.$searchTerm.'%')
+                    ->orWhere('invoice_no', 'like', '%'.$searchTerm.'%');
             });
         }
 
@@ -81,7 +81,6 @@ class SalesInvoiceController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\SalesInvoice  $salesInvoice
      * @return \Illuminate\Http\Response
      */
     public function show(Request $request, SalesInvoice $salesInvoice)
@@ -99,7 +98,6 @@ class SalesInvoiceController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\SalesInvoice  $salesInvoice
      * @return \Illuminate\Http\Response
      */
     public function destroy(Request $request, SalesInvoice $salesInvoice)

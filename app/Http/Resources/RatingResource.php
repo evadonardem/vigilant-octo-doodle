@@ -15,9 +15,9 @@ class RatingResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => (int)$this->id,
+            'id' => (int) $this->id,
             'title' => $this->title,
-            'score' => (int)$this->score,
+            'score' => (int) $this->score,
         ];
     }
 }

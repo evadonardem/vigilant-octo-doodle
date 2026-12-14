@@ -27,7 +27,7 @@ class AttendanceLogFactory extends Factory
                     '-12 month',
                     'now',
                     null
-                )
+                ),
         ];
     }
 }

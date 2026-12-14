@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Http\Request;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Request;
 
 class GetReportStockCardsMonitoringRequest extends FormRequest
 {
@@ -25,9 +25,9 @@ class GetReportStockCardsMonitoringRequest extends FormRequest
     public function rules(Request $request)
     {
         $rules = [
-          'from' => 'required|date|before_or_equal:to',
-          'to' => 'required|date|before:now',
-          'location_id' => 'required|numeric',
+            'from' => 'required|date|before_or_equal:to',
+            'to' => 'required|date|before:now',
+            'location_id' => 'required|numeric',
         ];
 
         return $rules;

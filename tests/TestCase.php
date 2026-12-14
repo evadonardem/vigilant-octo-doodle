@@ -10,7 +10,8 @@ abstract class TestCase extends BaseTestCase
 {
     use CreatesApplication;
 
-    public function authenticate(User $user) {
+    public function authenticate(User $user)
+    {
         $user->password = Hash::make('123456');
         $user->save();
 

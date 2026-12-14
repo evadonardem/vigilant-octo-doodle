@@ -6,7 +6,6 @@ use App\Repositories\RatingRepository;
 
 class RatingService
 {
-
     public function __construct(
         private RatingRepository $repository
     ) {}

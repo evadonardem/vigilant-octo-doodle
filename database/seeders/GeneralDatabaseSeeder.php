@@ -2,14 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Seeder;
 use App\Models\DeductionType;
 use App\Models\OvertimeRate;
 use App\Models\OvertimeRateType;
 use App\Models\PurchaseOrderStatus;
 use App\Models\RateType;
-use App\Models\Role;
+use Illuminate\Database\Seeder;
 
 class GeneralDatabaseSeeder extends Seeder
 {
@@ -23,12 +21,12 @@ class GeneralDatabaseSeeder extends Seeder
         $rateTypes = RateType::all();
         if ($rateTypes->count() == 0) {
             RateType::create([
-              'title' => 'Per Hour',
-              'code' => 'per_hour',
+                'title' => 'Per Hour',
+                'code' => 'per_hour',
             ]);
             RateType::create([
-              'title' => 'Per Delivery',
-              'code' => 'per_delivery',
+                'title' => 'Per Delivery',
+                'code' => 'per_delivery',
             ]);
         }
 
@@ -36,23 +34,23 @@ class GeneralDatabaseSeeder extends Seeder
         if ($deductionTypes->count() == 0) {
             DeductionType::create([
                 'title' => 'SSS',
-                'code' => 'sss'
+                'code' => 'sss',
             ]);
             DeductionType::create([
-              'title' => 'PHILHEALTH',
-              'code' => 'philhealth'
+                'title' => 'PHILHEALTH',
+                'code' => 'philhealth',
             ]);
             DeductionType::create([
-              'title' => 'Paluwagan',
-              'code' => 'paluwagan'
+                'title' => 'Paluwagan',
+                'code' => 'paluwagan',
             ]);
             DeductionType::create([
-              'title' => 'Cash Advance',
-              'code' => 'cash_advance'
+                'title' => 'Cash Advance',
+                'code' => 'cash_advance',
             ]);
             DeductionType::create([
-              'title' => 'Others',
-              'code' => 'others'
+                'title' => 'Others',
+                'code' => 'others',
             ]);
         }
 
@@ -150,7 +148,7 @@ class GeneralDatabaseSeeder extends Seeder
 
         foreach ($purchaseOrderStatuses as $purchaseOrderStatus) {
             $existingPurchaseOrderStatus = PurchaseOrderStatus::where('code', '=', $purchaseOrderStatus['code'])->first();
-            if (!$existingPurchaseOrderStatus) {
+            if (! $existingPurchaseOrderStatus) {
                 PurchaseOrderStatus::create($purchaseOrderStatus);
             }
         }

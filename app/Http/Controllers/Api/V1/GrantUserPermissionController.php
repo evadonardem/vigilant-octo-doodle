@@ -10,8 +10,7 @@ class GrantUserPermissionController extends Controller
 {
     public function __construct(
         protected GrantUserPermissionRepository $grantUserPermissionRepository
-    ) {
-    }
+    ) {}
 
     /**
      * Display a listing of the resource.

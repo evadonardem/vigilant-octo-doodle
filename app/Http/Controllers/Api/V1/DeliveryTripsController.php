@@ -47,7 +47,7 @@ class DeliveryTripsController extends Controller
             'data' => $allTrips,
             'meta' => [
                 'search_filters' => $attributes,
-            ]
+            ],
         ]);
     }
 }

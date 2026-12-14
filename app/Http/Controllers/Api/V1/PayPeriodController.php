@@ -2,16 +2,16 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
-use Illuminate\Pagination\Paginator;
 use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Models\PayPeriod;
-use App\Models\PayPeriodDeduction;
-use App\Models\PayPeriodCommonDeduction;
 use App\Models\DeductionType;
+use App\Models\PayPeriod;
+use App\Models\PayPeriodCommonDeduction;
+use App\Models\PayPeriodDeduction;
+use App\Models\User;
 use Carbon\Carbon;
 use Dingo\Api\Routing\Helpers;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
 
 class PayPeriodController extends Controller
 {
@@ -30,7 +30,7 @@ class PayPeriodController extends Controller
 
         $start = $request->input('start') ?? 0;
         $perPage = $request->input('length') ?? 10;
-        $page = ($start/$perPage) + 1;
+        $page = ($start / $perPage) + 1;
 
         Paginator::currentPageResolver(function () use ($page) {
             return $page;
@@ -46,7 +46,6 @@ class PayPeriodController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function show(Request $request, $payPeriodId)
@@ -64,7 +63,6 @@ class PayPeriodController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function showPayPeriodDetails(Request $request, $payPeriodId)
@@ -114,7 +112,6 @@ class PayPeriodController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -141,7 +138,6 @@ class PayPeriodController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function storeCommonDeductions(Request $request, $payPeriodId)
@@ -154,16 +150,16 @@ class PayPeriodController extends Controller
         $deductionTypes = DeductionType::all();
         $onlyAttributes = [];
         foreach ($deductionTypes as $deductionType) {
-            $onlyAttributes[] = $deductionType->code . '_amount';
+            $onlyAttributes[] = $deductionType->code.'_amount';
         }
         $attributes = $request->only($onlyAttributes);
 
         foreach ($deductionTypes as $deductionType) {
-            if (array_key_exists($deductionType->code . '_amount', $attributes)) {
+            if (array_key_exists($deductionType->code.'_amount', $attributes)) {
                 $payPeriod->commonDeductions()->save(PayPeriodCommonDeduction::make([
-                   'deduction_type_id' => $deductionType->id,
-                   'default_amount' => $attributes[$deductionType->code . '_amount'],
-               ]));
+                    'deduction_type_id' => $deductionType->id,
+                    'default_amount' => $attributes[$deductionType->code.'_amount'],
+                ]));
             }
         }
 
@@ -194,7 +190,6 @@ class PayPeriodController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -212,7 +207,7 @@ class PayPeriodController extends Controller
 
         $onlyAttributes = [];
         foreach ($payPeriodDeductions as $payPeriodDeduction) {
-            $onlyAttributes[] = 'amount_' . $payPeriodDeduction->id;
+            $onlyAttributes[] = 'amount_'.$payPeriodDeduction->id;
         }
         $attributes = $request->only($onlyAttributes);
 

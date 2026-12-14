@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class JobContract extends Model
 {
     use HasFactory;
-    
+
     protected $fillable = [
         'promodiser_id',
         'start_date',
@@ -16,7 +16,7 @@ class JobContract extends Model
         'rate',
         'remarks',
     ];
-    
+
     public function promodiser()
     {
         return $this->belongsTo(Promodiser::class);

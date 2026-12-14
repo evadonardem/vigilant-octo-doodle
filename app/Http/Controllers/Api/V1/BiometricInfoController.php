@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\ZKLib\ZKLibrary;
 
@@ -33,10 +32,10 @@ class BiometricInfoController extends Controller
         $this->zk->disconnect();
 
         return response()->json(['data' => [
-          'device_name' => $deviceName,
-          'device_ip' => $deviceIP,
-          'device_port' => $devicePort
-        ]
-      ]);
+            'device_name' => $deviceName,
+            'device_ip' => $deviceIP,
+            'device_port' => $devicePort,
+        ],
+        ]);
     }
 }

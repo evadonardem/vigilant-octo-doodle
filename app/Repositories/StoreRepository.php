@@ -15,8 +15,7 @@ class StoreRepository
         protected Store $store,
         protected PurchaseOrder $purchaseOrder,
         protected StoreItemPrice $storeItemPrice
-    ) {
-    }
+    ) {}
 
     public function getStoresPayments(
         int $perPage,
@@ -166,15 +165,15 @@ class StoreRepository
             if ($filters['overall_payment_status'] === 'with_partial_payment') {
                 $stores = $stores->filter(function ($store) {
                     return $store->delivery_receipt_total_amount_due > 0 &&
-                        $store->delivery_receipt_total_payments > 0 && 
+                        $store->delivery_receipt_total_payments > 0 &&
                         $store->delivery_receipt_total_balance > 0;
                 })->values();
             }
-            
+
             if ($filters['overall_payment_status'] === 'with_full_payment') {
                 $stores = $stores->filter(function ($store) {
                     return $store->delivery_receipt_total_amount_due > 0 &&
-                        $store->delivery_receipt_total_payments > 0 && 
+                        $store->delivery_receipt_total_payments > 0 &&
                         $store->delivery_receipt_total_balance <= 0;
                 })->values();
             }

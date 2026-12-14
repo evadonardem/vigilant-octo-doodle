@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Resources\UserResource;
+use App\Models\AttendanceLog;
+use App\Models\User;
 use App\Repositories\RoleRepository;
 use App\ZKLib\ZKLibrary;
-use App\Models\User;
-use App\Models\AttendanceLog;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class BiometricUsersController extends Controller
@@ -63,7 +63,7 @@ class BiometricUsersController extends Controller
         });
 
         $filters = $request->input('filters');
-        if (!empty($filters)) {
+        if (! empty($filters)) {
             if (array_key_exists('role_id', $filters)) {
                 $roleId = $filters['role_id'];
                 $users = $users->filter(function ($user) use ($roleId) {
@@ -73,13 +73,13 @@ class BiometricUsersController extends Controller
         }
 
         $users = array_values($users->toArray());
+
         return response()->json(['data' => $users]);
     }
 
     /**
      * Show the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -128,9 +128,9 @@ class BiometricUsersController extends Controller
             $users = $this->zk->getUser();
             $newRecordId = 1;
 
-            if (!empty($users)) {
+            if (! empty($users)) {
                 $recordIds = array_column($users, 'record_id');
-                $newRecordId = ((int)max($recordIds)) + 1;
+                $newRecordId = ((int) max($recordIds)) + 1;
             }
 
             $this->zk->setUser(
@@ -145,9 +145,9 @@ class BiometricUsersController extends Controller
         }
 
         $user = User::create([
-          'biometric_id' => $attributes['biometric_id'],
-          'name' => $attributes['name'],
-          'password' => ''
+            'biometric_id' => $attributes['biometric_id'],
+            'name' => $attributes['name'],
+            'password' => '',
         ]);
 
         return ($user)
@@ -290,13 +290,13 @@ class BiometricUsersController extends Controller
 
             if ($isSync) {
                 return response()->json([
-                  'message' => 'Successfully sync admin users.'
+                    'message' => 'Successfully sync admin users.',
                 ]);
             }
 
             return response()->json(
                 [
-                  'error' => 'No registered admin to be sync.'
+                    'error' => 'No registered admin to be sync.',
                 ],
                 422
             );
@@ -304,7 +304,7 @@ class BiometricUsersController extends Controller
 
         return response()->json(
             [
-              'error' => 'Biometric device is disabled.'
+                'error' => 'Biometric device is disabled.',
             ],
             422
         );
@@ -325,15 +325,15 @@ class BiometricUsersController extends Controller
                     User::create([
                         'biometric_id' => $user['biometric_id'],
                         'name' => $user['name'],
-                        'password' => !empty($user['password'])
+                        'password' => ! empty($user['password'])
                             ? Hash::make($user['password'])
-                            : ''
+                            : '',
                     ]);
                 }
 
                 return response()->json(
                     [
-                      'message' => 'Successfully sync all users.'
+                        'message' => 'Successfully sync all users.',
                     ],
                     422
                 );
@@ -341,7 +341,7 @@ class BiometricUsersController extends Controller
 
             return response()->json(
                 [
-                  'error' => 'Cannot sync all users.'
+                    'error' => 'Cannot sync all users.',
                 ],
                 422
             );
@@ -349,7 +349,7 @@ class BiometricUsersController extends Controller
 
         return response()->json(
             [
-              'error' => 'Biometric device is disabled.'
+                'error' => 'Biometric device is disabled.',
             ],
             422
         );
@@ -365,15 +365,16 @@ class BiometricUsersController extends Controller
 
             return response()->json(
                 [
-                  'data' => $deviceUsers
+                    'data' => $deviceUsers,
                 ],
                 422
             );
         }
+
         return response()->json(
             [
-            'error' => 'Biometric device is disabled.'
-          ],
+                'error' => 'Biometric device is disabled.',
+            ],
             422
         );
     }

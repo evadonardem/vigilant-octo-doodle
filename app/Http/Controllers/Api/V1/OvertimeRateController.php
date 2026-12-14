@@ -22,7 +22,7 @@ class OvertimeRateController extends Controller
     {
         $start = $request->input('start') ?? 0;
         $perPage = $request->input('length') ?? 10;
-        $page = ($start/$perPage) + 1;
+        $page = ($start / $perPage) + 1;
 
         Paginator::currentPageResolver(function () use ($page) {
             return $page;
@@ -48,7 +48,7 @@ class OvertimeRateController extends Controller
             'effectivity_date',
             'overtime_rate_type_id',
             'non_night_shift',
-            'night_shift'
+            'night_shift',
         ]);
         $attributes['non_night_shift'] /= 100;
         $attributes['night_shift'] /= 100;

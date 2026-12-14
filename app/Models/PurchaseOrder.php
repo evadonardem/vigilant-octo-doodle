@@ -24,6 +24,7 @@ class PurchaseOrder extends Model
     {
         $from = Carbon::createFromFormat('Y-m-d', $this->from);
         $to = Carbon::createFromFormat('Y-m-d', $this->to);
+
         return $from->diffInDays($to) + 1;
     }
 

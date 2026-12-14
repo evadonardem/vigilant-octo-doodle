@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Models\ThirteenthMonth;
 use App\Http\Controllers\Controller;
+use App\Models\ThirteenthMonth;
 use Carbon\Carbon;
 use Dingo\Api\Routing\Helpers;
 use Illuminate\Http\Request;
@@ -22,7 +22,7 @@ class ThirteenthMonthController extends Controller
     {
         $start = $request->input('start') ?? 0;
         $perPage = $request->input('length') ?? 10;
-        $page = ($start/$perPage) + 1;
+        $page = ($start / $perPage) + 1;
 
         Paginator::currentPageResolver(function () use ($page) {
             return $page;
@@ -38,7 +38,6 @@ class ThirteenthMonthController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -53,7 +52,7 @@ class ThirteenthMonthController extends Controller
 
         ThirteenthMonth::create([
             'from' => $startDate->startOfMonth()->format('Y-m-d'),
-            'to' => $endDate->endOfMonth()->format('Y-m-d')
+            'to' => $endDate->endOfMonth()->format('Y-m-d'),
         ]);
 
         return response()->noContent();
@@ -62,7 +61,6 @@ class ThirteenthMonthController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $payPeriodId
      * @return \Illuminate\Http\Response
      */
     public function show(int $payPeriodId)
@@ -86,7 +84,6 @@ class ThirteenthMonthController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  \App\ThirteenthMonth  $thirteenthMonth
      * @return \Illuminate\Http\Response
      */
@@ -98,7 +95,6 @@ class ThirteenthMonthController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy(int $id)
@@ -111,8 +107,7 @@ class ThirteenthMonthController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param int $payPeriodId
+     * @param  int  $payPeriodId
      * @return \Illuminate\Http\Response
      */
     public function showThirteenthMonthPayPeriodDetails(Request $request, $payPeriodId)

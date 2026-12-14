@@ -15,9 +15,9 @@ class UserResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => (int)$this->id,
-            'biometric_id' => (string)$this->biometric_id,
-            'name' => (string)$this->name,
+            'id' => (int) $this->id,
+            'biometric_id' => (string) $this->biometric_id,
+            'name' => (string) $this->name,
             $this->mergeWhen(
                 $request->user()->hasRole('Super Admin') && $request->input('include.roles_and_permissions'),
                 [

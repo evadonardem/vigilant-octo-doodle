@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\User;
 use App\Models\AttendanceLog;
+use App\Models\User;
+use Illuminate\Database\Seeder;
 
 class FakeAttendanceLogsTableSeeder extends Seeder
 {
@@ -21,7 +21,7 @@ class FakeAttendanceLogsTableSeeder extends Seeder
                 ->count(100)
                 ->create([
                     'biometric_id' => $user->biometric_id,
-                    'biometric_name' => $user->name
+                    'biometric_name' => $user->name,
                 ]);
         });
     }

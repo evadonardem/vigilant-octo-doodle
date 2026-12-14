@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Models\JobContract;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -24,7 +23,7 @@ class UpdateJobContractRequest extends FormRequest
      * @return array
      */
     public function rules()
-    {  
+    {
         $jobContract = request()->job_contract;
 
         return [
@@ -34,8 +33,8 @@ class UpdateJobContractRequest extends FormRequest
                 'required',
                 'date',
                 function ($attribute, $value, $fail) use ($jobContract) {
-                    $isValidEndDate = Carbon::parse($value)->gte($jobContract->start_date);                
-                    if (!$isValidEndDate) {
+                    $isValidEndDate = Carbon::parse($value)->gte($jobContract->start_date);
+                    if (! $isValidEndDate) {
                         $fail('The end date must be greater than or equal to start date.');
                     }
                 },

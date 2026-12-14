@@ -7,7 +7,6 @@ use App\Models\Item;
 use App\Models\PurchaseOrder;
 use App\Models\Store;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use stdClass;
 
@@ -20,7 +19,7 @@ class DeliverySalesMonitoringController extends Controller
 
     public function index(Request $request)
     {
-		$isGenerateCsvReport = $request->has('generate') && $request->input('generate') === 'csv';
+        $isGenerateCsvReport = $request->has('generate') && $request->input('generate') === 'csv';
         $sortBy = $request->has('sort_by') ? $request->input('sort_by') : '';
 
         $purchaseOrdersQuery = PurchaseOrder::where('purchase_order_status_id', '=', 3)
@@ -66,13 +65,13 @@ class DeliverySalesMonitoringController extends Controller
                             );
 
                             $store->items->push(
-                                (object)$item->only([
+                                (object) $item->only([
                                     'id',
                                     'code',
                                     'name',
                                     'quantity_actual',
                                     'effective_price',
-                                    'amount'
+                                    'amount',
                                 ])
                             );
                         }
@@ -92,12 +91,12 @@ class DeliverySalesMonitoringController extends Controller
                             ''
                         );
                         $store->items = collect();
-                        $store->items->push((object)$item->only(['id', 'code', 'name', 'quantity_actual', 'effective_price', 'amount']));
-                        $newDeliveryReceipt->stores->push((object)$store->only(['id', 'code', 'name', 'category', 'items']));
+                        $store->items->push((object) $item->only(['id', 'code', 'name', 'quantity_actual', 'effective_price', 'amount']));
+                        $newDeliveryReceipt->stores->push((object) $store->only(['id', 'code', 'name', 'category', 'items']));
                         $booklet->deliveryReceipts->push($newDeliveryReceipt);
                     }
                 } else {
-                    $newBooklet = new stdClass();
+                    $newBooklet = new stdClass;
                     $newBooklet->id = $item->pivot->booklet_no;
 
                     $newDeliveryReceipt = $this->createNewDeliveryReceipt($purchaseOrder, $item);
@@ -114,9 +113,9 @@ class DeliverySalesMonitoringController extends Controller
                         ''
                     );
                     $store->items = collect();
-                    $store->items->push((object)$item->only(['id', 'code', 'name', 'quantity_actual', 'effective_price', 'amount']));
+                    $store->items->push((object) $item->only(['id', 'code', 'name', 'quantity_actual', 'effective_price', 'amount']));
                     $newDeliveryReceipt->stores = collect();
-                    $newDeliveryReceipt->stores->push((object)$store->only(['id', 'code', 'name', 'category', 'items']));
+                    $newDeliveryReceipt->stores->push((object) $store->only(['id', 'code', 'name', 'category', 'items']));
 
                     $newBooklet->deliveryReceipts = collect();
                     $newBooklet->deliveryReceipts->push($newDeliveryReceipt);
@@ -140,48 +139,48 @@ class DeliverySalesMonitoringController extends Controller
         });
         $booklets = $booklets->sortBy('id')->values();
 
-		if (!$isGenerateCsvReport) {
-			return response()->json([
-				'data' => $booklets,
-				'meta' => [
-					'search_filters' => array_merge(
-						$request->only(['from', 'to']),
-						['store' => ($searchStore ? $searchStore->only('code', 'name') : null)]
-					)
-				]
-			]);
-		}
+        if (! $isGenerateCsvReport) {
+            return response()->json([
+                'data' => $booklets,
+                'meta' => [
+                    'search_filters' => array_merge(
+                        $request->only(['from', 'to']),
+                        ['store' => ($searchStore ? $searchStore->only('code', 'name') : null)]
+                    ),
+                ],
+            ]);
+        }
 
-		$filename = Str::slug('DSR ' . $request->input('from') . ' to ' . $request->input('to') . ($searchStore ? ' ' . $searchStore->code : '')) . '.csv';
-		$headers = [
-			'Content-type' => 'text/csv',
-			'Content-Disposition' => "attachment; filename=$filename",
+        $filename = Str::slug('DSR '.$request->input('from').' to '.$request->input('to').($searchStore ? ' '.$searchStore->code : '')).'.csv';
+        $headers = [
+            'Content-type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=$filename",
             'Pragma' => 'no-cache',
             'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
-            'Expires' => "0",
-		];
-		$columns = [
-			'BL No.',
-			'DR No.',
-			'DR Date',
+            'Expires' => '0',
+        ];
+        $columns = [
+            'BL No.',
+            'DR No.',
+            'DR Date',
             'Customer ID',
-			'Customer Name',
-			'Location',
+            'Customer Name',
+            'Location',
             'Prod. ID',
-			'Prod. Name',
-			'Prod. Qty.',
-			'Prod. Unt. Price',
-			'Amnt.',
-			'Category',
-			'Billed',
-		];
+            'Prod. Name',
+            'Prod. Qty.',
+            'Prod. Unt. Price',
+            'Amnt.',
+            'Category',
+            'Billed',
+        ];
 
         $csvData = [];
         $booklets->each(function ($booklet) use (&$csvData) {
             $bookletNo = $booklet->id;
             $booklet->deliveryReceipts->each(function ($deliveryReceipt) use (&$csvData, $bookletNo) {
                 $deliveryReceiptNo = $deliveryReceipt->id;
-                $deliveryFromTo = $deliveryReceipt->purchase_order['from'] . ' to ' . $deliveryReceipt->purchase_order['to'];
+                $deliveryFromTo = $deliveryReceipt->purchase_order['from'].' to '.$deliveryReceipt->purchase_order['to'];
                 $location = $deliveryReceipt->purchase_order['location'];
                 $deliveryReceipt->stores->each(function ($store) use (&$csvData, $bookletNo, $deliveryReceiptNo, $deliveryFromTo, $location) {
                     // $customer = "({$store->code}) {$store->name}";
@@ -219,7 +218,7 @@ class DeliverySalesMonitoringController extends Controller
             $csvData = $csvData->toArray();
         }
 
-        $callback = function() use($columns, $csvData) {
+        $callback = function () use ($columns, $csvData) {
             $file = fopen('php://output', 'w');
             fputcsv($file, $columns);
             foreach ($csvData as $row) {
@@ -233,7 +232,7 @@ class DeliverySalesMonitoringController extends Controller
 
     private function createNewDeliveryReceipt(PurchaseOrder $purchaseOrder, Item $item)
     {
-        $newDeliveryReceipt = new stdClass();
+        $newDeliveryReceipt = new stdClass;
         $newDeliveryReceipt->id = $item->pivot->delivery_receipt_no;
         $newDeliveryReceipt->purchase_order = $purchaseOrder->only(['id', 'code', 'location', 'from', 'to']);
 
@@ -248,6 +247,7 @@ class DeliverySalesMonitoringController extends Controller
             ->where('store_item_prices.item_id', '=', $itemId)
             ->where('store_item_prices.effectivity_date', '<=', $date)
             ->first();
+
         return $itemEffectivePrice ? $itemEffectivePrice->pivot->amount : 0;
     }
 }

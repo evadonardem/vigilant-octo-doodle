@@ -27,6 +27,7 @@ class PurchaseOrderFactory extends Factory
         $to = Carbon::createFromFormat('Y-m-d', $from)
             ->addDays(random_int(1, 10))
             ->format('Y-m-d');
+
         return [
             'code' => $this->faker->unique()->numerify('PO-#####'),
             'location' => $this->faker->city(),

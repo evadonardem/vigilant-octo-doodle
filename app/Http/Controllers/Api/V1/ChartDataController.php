@@ -4,12 +4,10 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\GetChartDataRequest;
-use App\Models\Store;
 use App\Models\PurchaseOrder;
 use App\Models\SalesInvoice;
+use App\Models\Store;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
-use Illuminate\Pagination\Paginator;
 
 class ChartDataController extends Controller
 {
@@ -34,7 +32,7 @@ class ChartDataController extends Controller
 
         $storeIds = null;
         if ($attributes['stores'] ?? false) {
-            $storeIds =  explode(',', $attributes['stores']);
+            $storeIds = explode(',', $attributes['stores']);
             $salesInvoices = $salesInvoices
                 ->whereHas('items', function ($query) use ($storeIds) {
                     $query->whereIn('store_id', $storeIds);
@@ -53,7 +51,7 @@ class ChartDataController extends Controller
                 'from',
                 [
                     $currentMonth->startOfMonth()->format('Y-m-d'),
-                    $currentMonth->endOfMonth()->format('Y-m-d')
+                    $currentMonth->endOfMonth()->format('Y-m-d'),
                 ]
             );
 
@@ -71,12 +69,12 @@ class ChartDataController extends Controller
                         if (array_key_exists($indexStoreId, $data[$indexMonthYear])) {
                             $data[$indexMonthYear][$indexStoreId]['total_sales'] += $salesInvoiceItem->total_amount;
                         } else {
-                            if (!array_key_exists($indexStoreId, $qualifiedStores)) {
+                            if (! array_key_exists($indexStoreId, $qualifiedStores)) {
                                 $qualifiedStores[$indexStoreId] = $store->only(['code', 'name']);
                             }
                             $data[$indexMonthYear][$indexStoreId] = [
                                 'store' => $store->only(['code', 'name']),
-                                'total_sales' => $salesInvoiceItem->total_amount
+                                'total_sales' => $salesInvoiceItem->total_amount,
                             ];
                         }
                     }
@@ -96,18 +94,18 @@ class ChartDataController extends Controller
 
         foreach ($qualifiedStores as $id => $store) {
             $temp = [
-                'label' => $store['code'] . ' ' . $store['name'],
+                'label' => $store['code'].' '.$store['name'],
                 'data' => [],
                 'fill' => false,
-                'backgroundColor' => "rgb(" .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) .
-                ")",
-                'borderColor' => "rgba(" .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", 0.2)",
+                'backgroundColor' => 'rgb('.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).
+                ')',
+                'borderColor' => 'rgba('.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', 0.2)',
             ];
             foreach ($chartData['labels'] as $month) {
                 $temp['data'][] = array_key_exists($id, $data[$month])
@@ -143,7 +141,7 @@ class ChartDataController extends Controller
 
         $categoryIds = null;
         if ($attributes['categories'] ?? false) {
-            $categoryIds =  explode(',', $attributes['categories']);
+            $categoryIds = explode(',', $attributes['categories']);
             $salesInvoices = $salesInvoices->whereIn('category_id', $categoryIds);
         }
 
@@ -158,7 +156,7 @@ class ChartDataController extends Controller
                 'from',
                 [
                     $currentMonth->startOfMonth()->format('Y-m-d'),
-                    $currentMonth->endOfMonth()->format('Y-m-d')
+                    $currentMonth->endOfMonth()->format('Y-m-d'),
                 ]
             );
 
@@ -174,12 +172,12 @@ class ChartDataController extends Controller
                         if (array_key_exists($indexStoreId, $data[$indexMonthYear])) {
                             $data[$indexMonthYear][$indexStoreId]['total_sales'] += $salesInvoiceItem->total_amount;
                         } else {
-                            if (!array_key_exists($indexStoreId, $qualifiedStoresByCategory)) {
+                            if (! array_key_exists($indexStoreId, $qualifiedStoresByCategory)) {
                                 $qualifiedStoresByCategory[$indexStoreId] = $store->only(['code', 'name']);
                             }
                             $data[$indexMonthYear][$indexStoreId] = [
                                 'store' => $store->only(['code', 'name']),
-                                'total_sales' => $salesInvoiceItem->total_amount
+                                'total_sales' => $salesInvoiceItem->total_amount,
                             ];
                         }
                     }
@@ -199,18 +197,18 @@ class ChartDataController extends Controller
 
         foreach ($qualifiedStoresByCategory as $id => $store) {
             $temp = [
-                'label' => $store['code'] . ' ' . $store['name'],
+                'label' => $store['code'].' '.$store['name'],
                 'data' => [],
                 'fill' => false,
-                'backgroundColor' => "rgb(" .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) .
-                ")",
-                'borderColor' => "rgba(" .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", 0.2)",
+                'backgroundColor' => 'rgb('.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).
+                ')',
+                'borderColor' => 'rgba('.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', 0.2)',
             ];
             foreach ($chartData['labels'] as $month) {
                 $temp['data'][] = array_key_exists($id, $data[$month])
@@ -245,7 +243,7 @@ class ChartDataController extends Controller
 
         $locationIds = null;
         if ($attributes['locations'] ?? false) {
-            $locationIds =  explode(',', $attributes['locations']);
+            $locationIds = explode(',', $attributes['locations']);
             $salesInvoices = $salesInvoices->whereHas('items.store', function ($query) use ($locationIds) {
                 $query->whereIn('location_id', $locationIds);
             });
@@ -262,7 +260,7 @@ class ChartDataController extends Controller
                 'from',
                 [
                     $currentMonth->startOfMonth()->format('Y-m-d'),
-                    $currentMonth->endOfMonth()->format('Y-m-d')
+                    $currentMonth->endOfMonth()->format('Y-m-d'),
                 ]
             );
 
@@ -282,12 +280,12 @@ class ChartDataController extends Controller
                         if (array_key_exists($indexStoreId, $data[$indexMonthYear])) {
                             $data[$indexMonthYear][$indexStoreId]['total_sales'] += $salesInvoiceItem->total_amount;
                         } else {
-                            if (!array_key_exists($indexStoreId, $qualifiedStoresByLocation)) {
+                            if (! array_key_exists($indexStoreId, $qualifiedStoresByLocation)) {
                                 $qualifiedStoresByLocation[$indexStoreId] = $store->only(['code', 'name']);
                             }
                             $data[$indexMonthYear][$indexStoreId] = [
                                 'store' => $store->only(['code', 'name']),
-                                'total_sales' => $salesInvoiceItem->total_amount
+                                'total_sales' => $salesInvoiceItem->total_amount,
                             ];
                         }
                     }
@@ -307,18 +305,18 @@ class ChartDataController extends Controller
 
         foreach ($qualifiedStoresByLocation as $id => $store) {
             $temp = [
-                'label' => $store['code'] . ' ' . $store['name'],
+                'label' => $store['code'].' '.$store['name'],
                 'data' => [],
                 'fill' => false,
-                'backgroundColor' => "rgb(" .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) .
-                ")",
-                'borderColor' => "rgba(" .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", 0.2)",
+                'backgroundColor' => 'rgb('.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).
+                ')',
+                'borderColor' => 'rgba('.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', 0.2)',
             ];
             foreach ($chartData['labels'] as $month) {
                 $temp['data'][] = array_key_exists($id, $data[$month])
@@ -339,7 +337,7 @@ class ChartDataController extends Controller
      */
     public function purchaseOrders(GetChartDataRequest $request, string $type)
     {
-        if (!($request->user()->can('Generate store trend') || $request->user()->can('Generate item trend'))) {
+        if (! ($request->user()->can('Generate store trend') || $request->user()->can('Generate item trend'))) {
             abort(403);
         }
 
@@ -353,7 +351,7 @@ class ChartDataController extends Controller
 
         $storeIds = null;
         if ($attributes['stores'] ?? false) {
-            $storeIds =  explode(',', $attributes['stores']);
+            $storeIds = explode(',', $attributes['stores']);
             $purchaseOrders = $purchaseOrders
                 ->whereHas('stores', function ($query) use ($storeIds) {
                     $query->whereIn('store_id', $storeIds);
@@ -362,7 +360,7 @@ class ChartDataController extends Controller
 
         $categoryIds = null;
         if ($attributes['categories'] ?? false) {
-            $categoryIds =  explode(',', $attributes['categories']);
+            $categoryIds = explode(',', $attributes['categories']);
             $purchaseOrders = $purchaseOrders
                 ->whereHas('stores.category', function ($query) use ($categoryIds) {
                     $query->whereIn('id', $categoryIds);
@@ -371,7 +369,7 @@ class ChartDataController extends Controller
 
         $locationIds = null;
         if ($attributes['locations'] ?? false) {
-            $locationIds =  explode(',', $attributes['locations']);
+            $locationIds = explode(',', $attributes['locations']);
             $purchaseOrders = $purchaseOrders
                 ->whereHas('stores.location', function ($query) use ($locationIds) {
                     $query->whereIn('id', $locationIds);
@@ -397,7 +395,7 @@ class ChartDataController extends Controller
                 'from',
                 [
                     $currentMonth->startOfMonth()->format('Y-m-d'),
-                    $currentMonth->endOfMonth()->format('Y-m-d')
+                    $currentMonth->endOfMonth()->format('Y-m-d'),
                 ]
             );
             $indexMonthYear = $currentMonth->format('M Y');
@@ -413,6 +411,7 @@ class ChartDataController extends Controller
                     $purchaseOrderItems = $purchaseOrderItems->filter(function ($item) use ($categoryIds) {
                         $store = Store::find($item->pivot->store_id);
                         $category = $store ? $store->category : null;
+
                         return $category && in_array($category->id, $categoryIds);
                     });
                 }
@@ -420,18 +419,19 @@ class ChartDataController extends Controller
                     $purchaseOrderItems = $purchaseOrderItems->filter(function ($item) use ($locationIds) {
                         $store = Store::find($item->pivot->store_id);
                         $location = $store ? $store->location : null;
+
                         return $location && in_array($location->id, $locationIds);
                     });
                 }
                 foreach ($purchaseOrderItems as $purchaseOrderItem) {
                     $storeId = $purchaseOrderItem->pivot->store_id;
                     $itemId = $purchaseOrderItem->id;
-                    $indexItemStoreId = $itemId . '-' . $storeId;
+                    $indexItemStoreId = $itemId.'-'.$storeId;
                     $store = Store::find($storeId);
                     if (array_key_exists($indexItemStoreId, $data[$indexMonthYear])) {
                         $data[$indexMonthYear][$indexItemStoreId][$valueReference] += $purchaseOrderItem->pivot->{$valueReference};
                     } else {
-                        if (!array_key_exists($indexItemStoreId, $qualifiedStoreItems)) {
+                        if (! array_key_exists($indexItemStoreId, $qualifiedStoreItems)) {
                             $qualifiedStoreItems[$indexItemStoreId] = [
                                 'item' => $purchaseOrderItem->only(['code', 'name']),
                                 'store' => $store->only(['code', 'name']),
@@ -459,19 +459,19 @@ class ChartDataController extends Controller
 
         foreach ($qualifiedStoreItems as $id => $val) {
             $temp = [
-                'label' => '[' . $val['item']['code'] . '] ' . $val['item']['name'] . ' (' .
-                    $val['store']['code'] . ' ' . $val['store']['name'] . ')',
+                'label' => '['.$val['item']['code'].'] '.$val['item']['name'].' ('.
+                    $val['store']['code'].' '.$val['store']['name'].')',
                 'data' => [],
                 'fill' => false,
-                'backgroundColor' => "rgb(" .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) .
-                ")",
-                'borderColor' => "rgba(" .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", 0.2)",
+                'backgroundColor' => 'rgb('.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).
+                ')',
+                'borderColor' => 'rgba('.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', 0.2)',
             ];
             foreach ($chartData['labels'] as $month) {
                 $temp['data'][] = array_key_exists($id, $data[$month])
@@ -506,12 +506,12 @@ class ChartDataController extends Controller
 
         $itemIds = [];
         if ($attributes['items'] ?? false) {
-            $itemIds =  explode(',', $attributes['items']);
+            $itemIds = explode(',', $attributes['items']);
         }
 
         $storeIds = null;
         if ($attributes['stores'] ?? false) {
-            $storeIds =  explode(',', $attributes['stores']);
+            $storeIds = explode(',', $attributes['stores']);
             $salesInvoices = $salesInvoices
                 ->whereHas('items', function ($query) use ($itemIds, $storeIds) {
                     if (count($itemIds) > 0) {
@@ -524,7 +524,7 @@ class ChartDataController extends Controller
 
         $categoryIds = null;
         if ($attributes['categories'] ?? false) {
-            $categoryIds =  explode(',', $attributes['categories']);
+            $categoryIds = explode(',', $attributes['categories']);
             $salesInvoices = $salesInvoices->whereIn('category_id', $categoryIds);
             if (count($itemIds) > 0) {
                 $salesInvoices = $salesInvoices->whereHas('items', function ($query) use ($itemIds) {
@@ -535,7 +535,7 @@ class ChartDataController extends Controller
 
         $locationIds = null;
         if ($attributes['locations'] ?? false) {
-            $locationIds =  explode(',', $attributes['locations']);
+            $locationIds = explode(',', $attributes['locations']);
             $salesInvoices = $salesInvoices->whereHas('items', function ($query) use ($itemIds, $locationIds) {
                 if (count($itemIds) > 0) {
                     $query->whereIn('item_id', $itemIds);
@@ -558,7 +558,7 @@ class ChartDataController extends Controller
                 'from',
                 [
                     $currentMonth->startOfMonth()->format('Y-m-d'),
-                    $currentMonth->endOfMonth()->format('Y-m-d')
+                    $currentMonth->endOfMonth()->format('Y-m-d'),
                 ]
             );
 
@@ -566,29 +566,29 @@ class ChartDataController extends Controller
 
             $data[$indexMonthYear] = [];
             foreach ($currentSalesInvoices as $salesInvoice) {
-                if ($categoryIds && !in_array($salesInvoice->category_id, $categoryIds)) {
+                if ($categoryIds && ! in_array($salesInvoice->category_id, $categoryIds)) {
                     continue;
                 }
                 $salesInvoiceItems = $salesInvoice->items;
                 foreach ($salesInvoiceItems as $salesInvoiceItem) {
                     $store = $salesInvoiceItem->store;
-                    if (count($itemIds) > 0 && !in_array($salesInvoiceItem->item_id, $itemIds)) {
+                    if (count($itemIds) > 0 && ! in_array($salesInvoiceItem->item_id, $itemIds)) {
                         continue;
                     }
-                    if ($storeIds && !in_array($store->id, $storeIds)) {
+                    if ($storeIds && ! in_array($store->id, $storeIds)) {
                         continue;
                     }
-                    if ($locationIds && !in_array($store->location_id, $locationIds)) {
+                    if ($locationIds && ! in_array($store->location_id, $locationIds)) {
                         continue;
                     }
                     if ($store) {
                         $storeId = $store->id;
                         $itemId = $salesInvoiceItem->item_id;
-                        $indexStoreItemId = $storeId . '-' . $itemId;
+                        $indexStoreItemId = $storeId.'-'.$itemId;
                         if (array_key_exists($indexStoreItemId, $data[$indexMonthYear])) {
                             $data[$indexMonthYear][$indexStoreItemId][$valueReference] += $salesInvoiceItem->total_amount;
                         } else {
-                            if (!array_key_exists($indexStoreItemId, $qualifiedStoreItems)) {
+                            if (! array_key_exists($indexStoreItemId, $qualifiedStoreItems)) {
                                 $qualifiedStoreItems[$indexStoreItemId] = [
                                     'store' => $store->only(['code', 'name']),
                                     'item' => $salesInvoiceItem->item->only(['code', 'name']),
@@ -597,7 +597,7 @@ class ChartDataController extends Controller
                             $data[$indexMonthYear][$indexStoreItemId] = [
                                 'store' => $store->only(['code', 'name']),
                                 'item' => $salesInvoiceItem->item->only(['code', 'name']),
-                                $valueReference => $salesInvoiceItem->{$valueReference}
+                                $valueReference => $salesInvoiceItem->{$valueReference},
                             ];
                         }
                     }
@@ -617,19 +617,19 @@ class ChartDataController extends Controller
 
         foreach ($qualifiedStoreItems as $id => $val) {
             $temp = [
-                'label' => '[' . $val['item']['code'] . '] ' . $val['item']['name'] . ' (' .
-                    $val['store']['code'] . ' ' . $val['store']['name'] . ')',
+                'label' => '['.$val['item']['code'].'] '.$val['item']['name'].' ('.
+                    $val['store']['code'].' '.$val['store']['name'].')',
                 'data' => [],
                 'fill' => false,
-                'backgroundColor' => "rgb(" .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) .
-                ")",
-                'borderColor' => "rgba(" .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", " .
-                    random_int(0, 255) . ", 0.2)",
+                'backgroundColor' => 'rgb('.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).
+                ')',
+                'borderColor' => 'rgba('.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', '.
+                    random_int(0, 255).', 0.2)',
             ];
             foreach ($chartData['labels'] as $month) {
                 $temp['data'][] = array_key_exists($id, $data[$month])

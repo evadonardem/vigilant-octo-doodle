@@ -6,8 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\StockCard;
 use App\Models\StockCardDetail;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 class StockCardDetailController extends Controller
 {
@@ -27,7 +25,7 @@ class StockCardDetailController extends Controller
             ->orderBy('created_at', 'desc')
             ->get()
             ->unique(function ($detail) {
-                return $detail->type . ' ' . $detail->item_id;
+                return $detail->type.' '.$detail->item_id;
             })
             ->values();
         $itemIds->each(function ($itemId) use ($stockCardDetails) {
@@ -40,7 +38,7 @@ class StockCardDetailController extends Controller
                     ->whereIn('type', ['sra_inventory', 'sold_inventory'])
                     ->sum('quantity');
 
-                $itemEndingInventory = new StockCardDetail();
+                $itemEndingInventory = new StockCardDetail;
                 $itemEndingInventory->id = -($itemInventory->sum('id'));
                 $itemEndingInventory->type = 'ending_inventory';
                 $itemEndingInventory->item_id = $itemId;
@@ -55,7 +53,6 @@ class StockCardDetailController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request, StockCard $stockCard)
@@ -74,7 +71,7 @@ class StockCardDetailController extends Controller
             ->first();
 
         if (
-            (!$itemInventory && is_numeric($attributes['quantity'])) ||
+            (! $itemInventory && is_numeric($attributes['quantity'])) ||
             ($itemInventory && $itemInventory->quantity !== $attributes['quantity'])
         ) {
             $stockCard->details()->create($attributes);

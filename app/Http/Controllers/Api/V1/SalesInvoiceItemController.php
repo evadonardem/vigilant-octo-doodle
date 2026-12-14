@@ -25,7 +25,7 @@ class SalesInvoiceItemController extends Controller
 
         $start = $request->input('start') ?? 0;
         $perPage = $request->input('length') ?? 10;
-        $page = ($start/$perPage) + 1;
+        $page = ($start / $perPage) + 1;
 
         Paginator::currentPageResolver(function () use ($page) {
             return $page;
@@ -66,7 +66,6 @@ class SalesInvoiceItemController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request, SalesInvoice $salesInvoice)
@@ -103,7 +102,6 @@ class SalesInvoiceItemController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\SalesInvoiceItem  $salesInvoiceItem
      * @return \Illuminate\Http\Response
      */
     public function destroy(Request $request, SalesInvoice $salesInvoice, SalesInvoiceItem $salesInvoiceItem)

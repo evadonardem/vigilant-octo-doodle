@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
@@ -103,7 +102,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'name' => $role,
                 'permissions' => collect($permissions)->map(function ($permission) {
                     return ['name' => $permission];
-                })
+                }),
             ];
         });
 
@@ -116,7 +115,7 @@ class RolesAndPermissionsSeeder extends Seeder
             $newRole = $existRole ?? Role::create($role);
             $permissions->each(function ($permission) use ($newRole) {
                 $existPermission = Permission::where('name', $permission)->first();
-                if (!$existPermission) {
+                if (! $existPermission) {
                     $newPermission = Permission::create($permission);
                     $newRole->givePermissionTo($newPermission);
                 } else {

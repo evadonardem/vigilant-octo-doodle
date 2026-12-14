@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class StoreUserRequest extends FormRequest
 {
@@ -29,7 +28,7 @@ class StoreUserRequest extends FormRequest
             'name' => 'required|string|max:25',
         ];
 
-        if (!$request->isMethod('patch')) {
+        if (! $request->isMethod('patch')) {
             $rules['biometric_id'] = 'required|string|max:8|unique:users,biometric_id';
         }
 

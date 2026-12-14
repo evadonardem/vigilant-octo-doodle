@@ -3,19 +3,19 @@
 namespace App\Services;
 
 use App\Models\User;
-use App\Repositories\RatingRepository;
 use Illuminate\Auth\Events\Authenticated;
 
 class NavigationMenuService
 {
     private Authenticated|User $user;
+
     private array $routes;
 
     public function __construct()
     {
         $this->user = auth()->user();
         $isSuperAdmin = $this->user && $this->user->hasRole('Super Admin');
-        
+
         $this->routes = [
             'deliveries' => $this->user &&
                 $isSuperAdmin ||
