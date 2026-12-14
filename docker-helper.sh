@@ -15,16 +15,16 @@ while true; do
       docker-compose down && docker-compose up -d
       docker-compose exec workspace bash -c "composer update -o"
       docker-compose exec workspace bash -c "vendor/bin/phing configure-environment"
-      docker-compose exec workspace bash -c "npm update"
-      docker-compose exec workspace bash -c "npm audit fix"
+      # docker-compose exec workspace bash -c "npm update"
+      # docker-compose exec workspace bash -c "npm audit fix"
       docker-compose exec workspace bash -c "npm run development"
       break;;
     2 )
       docker-compose down -v && docker-compose up -d
       docker-compose exec workspace bash -c "composer update -o"
       docker-compose exec workspace bash -c "vendor/bin/phing configure-environment"
-      docker-compose exec workspace bash -c "npm update"
-      docker-compose exec workspace bash -c "npm audit fix"
+      # docker-compose exec workspace bash -c "npm update"
+      # docker-compose exec workspace bash -c "npm audit fix"
       docker-compose exec workspace bash -c "npm run development"
       break;;
     3 )
