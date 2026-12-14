@@ -7,7 +7,6 @@ use App\Repositories\PromodiserPaymentRepository;
 
 class PromodiserPaymentService
 {
-
     public function __construct(
         private PromodiserPaymentRepository $repository
     ) {}

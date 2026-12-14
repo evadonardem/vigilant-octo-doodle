@@ -33,7 +33,7 @@ class StockCardController extends Controller
 
         $start = $request->input('start') ?? 0;
         $perPage = $request->input('length') ?? 10;
-        $page = ($start/$perPage) + 1;
+        $page = ($start / $perPage) + 1;
 
         Paginator::currentPageResolver(function () use ($page) {
             return $page;
@@ -47,7 +47,6 @@ class StockCardController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -119,12 +118,12 @@ class StockCardController extends Controller
                         ->first();
                     if ($nearestPreviousStockCard) {
                         $nearestPreviousStockCardDetails =
-                            $this->api->get('stock-cards/' . $nearestPreviousStockCard->id . '/details');
+                            $this->api->get('stock-cards/'.$nearestPreviousStockCard->id.'/details');
                         $data = $nearestPreviousStockCardDetails['data'];
                         $itemEndingInventory = array_values(array_filter($data, function ($detail) use ($itemId) {
                             return $detail['type'] == 'ending_inventory' && $detail['item_id'] == $itemId;
                         }));
-                        $itemEndingInventory = !empty($itemEndingInventory)
+                        $itemEndingInventory = ! empty($itemEndingInventory)
                             ? $itemEndingInventory[0]
                             : null;
                         $quantity = $itemEndingInventory ? $itemEndingInventory['quantity'] : 0;
@@ -143,13 +142,13 @@ class StockCardController extends Controller
                 ]);
             }
         });
+
         return $stockCard;
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\StockCard  $stockCard
      * @return \Illuminate\Http\Response
      */
     public function show(Request $request, StockCard $stockCard)
@@ -170,7 +169,6 @@ class StockCardController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\StockCard  $stockCard
      * @return \Illuminate\Http\Response
      */
     public function destroy(Request $request, StockCard $stockCard)

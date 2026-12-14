@@ -14,7 +14,7 @@ class StoreItemController extends Controller
     public function __construct()
     {
         $this->middleware('can:View registered store item pricing')->only(['index', 'show']);
-        $this->middleware('can:Create or update store item pricing')->only(['itemPricing','store']);
+        $this->middleware('can:Create or update store item pricing')->only(['itemPricing', 'store']);
     }
 
     /**
@@ -37,11 +37,11 @@ class StoreItemController extends Controller
                 $query->where('stores.id', $store->id);
             });
 
-        if ($search && !empty($search['value'])) {
+        if ($search && ! empty($search['value'])) {
             $itemsQuery->where(function ($query) use ($search) {
                 $query
-                    ->where('code', 'like', '%' . $search['value'] . '%')
-                    ->orWhere('name', 'like', '%' . $search['value'] . '%');
+                    ->where('code', 'like', '%'.$search['value'].'%')
+                    ->orWhere('name', 'like', '%'.$search['value'].'%');
             });
         }
 
@@ -64,7 +64,6 @@ class StoreItemController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request, Store $store, Item $item)
@@ -75,7 +74,7 @@ class StoreItemController extends Controller
             ->where([
                 'effectivity_date' => $attributes['effectivity_date'],
                 'store_id' => $store->id,
-                'item_id' => $attributes['item_id']
+                'item_id' => $attributes['item_id'],
             ])
             ->first();
 
@@ -101,7 +100,6 @@ class StoreItemController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\Store  $store
      * @return \Illuminate\Http\Response
      */
     public function show(Request $request, Store $store, Item $item)

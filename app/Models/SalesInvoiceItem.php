@@ -51,6 +51,6 @@ class SalesInvoiceItem extends Model
 
     public function getTotalAmountAttribute()
     {
-        return number_format($this->attributes['quantity'] * $this->price, 2, ".", "");
+        return number_format($this->attributes['quantity'] * $this->price, 2, '.', '');
     }
 }

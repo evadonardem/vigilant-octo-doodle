@@ -27,7 +27,7 @@ class PurchaseOrderController extends Controller
         $search = $request->input('search') ?? [];
         $start = $request->input('start') ?? 0;
         $perPage = $request->input('length') ?? 10;
-        $page = ($start/$perPage) + 1;
+        $page = ($start / $perPage) + 1;
 
         Paginator::currentPageResolver(function () use ($page) {
             return $page;
@@ -44,15 +44,15 @@ class PurchaseOrderController extends Controller
             });
 
         if (isset($filters['folder'])) {
-            $purchaseOrders = $purchaseOrders->whereRaw(DB::raw('DATE_FORMAT('. $purchaseOrderTableName . '.from, "%Y-%m") = "' . $filters['folder'] . '"'));
+            $purchaseOrders = $purchaseOrders->whereRaw(DB::raw('DATE_FORMAT('.$purchaseOrderTableName.'.from, "%Y-%m") = "'.$filters['folder'].'"'));
         }
 
-        if ($search && !empty($search['value'])) {
+        if ($search && ! empty($search['value'])) {
             $searchTerm = $search['value'];
             $purchaseOrders = $purchaseOrders->where(function ($query) use ($searchTerm) {
                 $query
-                    ->orWhere('code', 'like', '%' . $searchTerm . '%')
-                    ->orWhere('location', 'like', '%' . $searchTerm . '%');
+                    ->orWhere('code', 'like', '%'.$searchTerm.'%')
+                    ->orWhere('location', 'like', '%'.$searchTerm.'%');
             });
         }
 
@@ -71,7 +71,7 @@ class PurchaseOrderController extends Controller
         $filters = $request->input('filters');
         $start = $request->input('start') ?? 0;
         $perPage = $request->input('length') ?? 10;
-        $page = ($start/$perPage) + 1;
+        $page = ($start / $perPage) + 1;
 
         Paginator::currentPageResolver(function () use ($page) {
             return $page;
@@ -80,13 +80,13 @@ class PurchaseOrderController extends Controller
         $purchaseOrderTableName = resolve(PurchaseOrder::class)->getTable();
         $foldersQuery = DB::table($purchaseOrderTableName)
             ->select([
-                DB::raw('DATE_FORMAT('. $purchaseOrderTableName . '.from, "%Y-%m") folder'),
+                DB::raw('DATE_FORMAT('.$purchaseOrderTableName.'.from, "%Y-%m") folder'),
             ])
             ->groupBy('folder')
             ->orderBy('folder', 'desc');
 
         if (isset($filters['status'])) {
-            $foldersQuery = $foldersQuery->where($purchaseOrderTableName . '.purchase_order_status_id', '=', 3);
+            $foldersQuery = $foldersQuery->where($purchaseOrderTableName.'.purchase_order_status_id', '=', 3);
         }
 
         $folders = $foldersQuery->paginate($perPage);
@@ -103,9 +103,9 @@ class PurchaseOrderController extends Controller
     {
         $purchaseOrderTableName = resolve(PurchaseOrder::class)->getTable();
         $locations = DB::table($purchaseOrderTableName)
-            ->select([$purchaseOrderTableName . '.location'])
-            ->orderBy($purchaseOrderTableName . '.location')
-            ->groupBy($purchaseOrderTableName . '.location')
+            ->select([$purchaseOrderTableName.'.location'])
+            ->orderBy($purchaseOrderTableName.'.location')
+            ->groupBy($purchaseOrderTableName.'.location')
             ->get();
 
         return response()->json(['data' => $locations]);
@@ -146,13 +146,12 @@ class PurchaseOrderController extends Controller
         $sortOrder = 0;
         $storesSortOrder = $purchaseOrder->storesSortOrder;
         $stores->each(function ($store) use ($purchaseOrder, $include, &$sortOrder, $storesSortOrder) {
-            ++$sortOrder;
+            $sortOrder++;
             $storeSortOrder = $storesSortOrder->where('id', $store->id)->first();
             $store->sort_order = $storeSortOrder ? $storeSortOrder->pivot->sort_order : $sortOrder;
             $store->purchase_order_status = $purchaseOrder->status;
             if ($include === 'items') {
-                $items = Item::
-                    select([
+                $items = Item::select([
                         'items.*',
                         'purchase_order_store_items.quantity_original',
                         'purchase_order_store_items.quantity_actual',
@@ -186,7 +185,7 @@ class PurchaseOrderController extends Controller
                     ->get();
 
                 $items->each(function ($item) use ($store, $purchaseOrder) {
-					$effectivePrice = $this->getStoreEffectiveItemPrice($store->id, $item->id, $purchaseOrder->to);
+                    $effectivePrice = $this->getStoreEffectiveItemPrice($store->id, $item->id, $purchaseOrder->to);
                     $totalAmount = $item->quantity_original * $effectivePrice;
                     $item->effective_price = $effectivePrice;
                     $item->total_amount = $totalAmount;
@@ -200,7 +199,7 @@ class PurchaseOrderController extends Controller
         return response()->json(['data' => $stores]);
     }
 
-     /**
+    /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
@@ -212,12 +211,13 @@ class PurchaseOrderController extends Controller
         $stores = $purchaseOrder->stores()->get()->unique('id')->values();
         $data = $stores->map(function ($store) use ($stores, $currentStoresSortOrder, $updatedStoresSortOrder) {
             $sortOrder = $updatedStoresSortOrder->where('store_id', $store->id)->first();
-            if (!$sortOrder) {
+            if (! $sortOrder) {
                 $sortOrder = $currentStoresSortOrder->where('id', $store->id)->first();
                 $sortOrder = $sortOrder ? $sortOrder->pivot->sort_order : $stores->count();
             } else {
                 $sortOrder = $sortOrder['sort_order'];
             }
+
             return [
                 'store_id' => $store->id,
                 'sort_order' => $sortOrder,
@@ -226,8 +226,9 @@ class PurchaseOrderController extends Controller
 
         $sortOrder = 0;
         $data = $data->sortBy('sort_order')->map(function ($item) use (&$sortOrder) {
-            ++$sortOrder;
+            $sortOrder++;
             $item['sort_order'] = $sortOrder;
+
             return $item;
         });
         $purchaseOrder->storesSortOrder()->sync($data);
@@ -260,7 +261,6 @@ class PurchaseOrderController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function storePurchaseOrderItems(Request $request, PurchaseOrder $purchaseOrder)
@@ -277,20 +277,21 @@ class PurchaseOrderController extends Controller
                 'item_id' => $attributes['item_id'],
             ])->first();
 
-            if (!$attributes['quantity_original']) {
+            if (! $attributes['quantity_original']) {
                 $existingPurchaseOrderStoreItem->delete();
             } else {
                 $existingPurchaseOrderStoreItem->quantity_original = $attributes['quantity_original'];
                 $existingPurchaseOrderStoreItem->save();
             }
+
             return response()->noContent();
         }
 
         $purchaseOrder->items()->attach([
             $attributes['item_id'] => [
                 'store_id' => $attributes['store_id'],
-                'quantity_original' => $attributes['quantity_original']
-            ]
+                'quantity_original' => $attributes['quantity_original'],
+            ],
         ]);
 
         $purchaseOrder->fresh();
@@ -315,7 +316,6 @@ class PurchaseOrderController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\PurchaseOrder  $purchaseOrder
      * @return \Illuminate\Http\Response
      */
     public function show(PurchaseOrder $purchaseOrder)
@@ -328,8 +328,6 @@ class PurchaseOrderController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\PurchaseOrder  $purchaseOrder
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, PurchaseOrder $purchaseOrder)
@@ -393,13 +391,12 @@ class PurchaseOrderController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\PurchaseOrder  $purchaseOrder
      * @return \Illuminate\Http\Response
      */
     public function destroy(PurchaseOrder $purchaseOrder)
     {
         if ($purchaseOrder->status()->whereIn('code', ['approved', 'closed'])->count() > 0) {
-            abort(422, 'Cannot delete purchase order under ' . $purchaseOrder->status->name . ' status.');
+            abort(422, 'Cannot delete purchase order under '.$purchaseOrder->status->name.' status.');
         }
 
         $purchaseOrder->delete();
@@ -410,13 +407,12 @@ class PurchaseOrderController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\PurchaseOrder  $purchaseOrder
      * @return \Illuminate\Http\Response
      */
     public function destroyPurchaseOrderStore(PurchaseOrder $purchaseOrder, Store $store)
     {
         if ($purchaseOrder->status()->whereIn('code', ['closed'])->count() > 0) {
-            abort(422, 'Cannot delete store for purchase order under ' . $purchaseOrder->status->name . ' status.');
+            abort(422, 'Cannot delete store for purchase order under '.$purchaseOrder->status->name.' status.');
         }
 
         $poStores = $purchaseOrder
@@ -441,10 +437,10 @@ class PurchaseOrderController extends Controller
             ->sortBy('pivot.sort_order')
             ->values();
 
-
         $sortOrder = 0;
         $data = $storesSortOrder->map(function ($storeSortOrder) use (&$sortOrder) {
-            ++$sortOrder;
+            $sortOrder++;
+
             return [
                 'store_id' => $storeSortOrder->pivot->store_id,
                 'sort_order' => $sortOrder,
@@ -455,13 +451,12 @@ class PurchaseOrderController extends Controller
         return response()->noContent();
     }
 
-
     private function generatePurchaseOrderCode($increment = 1)
     {
-        $code = date('Y') . '-' . str_pad(
-            PurchaseOrder::where('code', 'like', date('Y') . '-%')->get()->count() + $increment,
+        $code = date('Y').'-'.str_pad(
+            PurchaseOrder::where('code', 'like', date('Y').'-%')->get()->count() + $increment,
             4,
-            "0",
+            '0',
             STR_PAD_LEFT
         );
 
@@ -482,6 +477,7 @@ class PurchaseOrderController extends Controller
             ->where('store_item_prices.item_id', '=', $itemId)
             ->where('store_item_prices.effectivity_date', '<=', $date)
             ->first();
+
         return $itemEffectivePrice ? $itemEffectivePrice->pivot->amount : 0;
     }
 }

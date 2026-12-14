@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserRoleResource;
 use App\Repositories\UserRoleRepository;
@@ -22,7 +21,7 @@ class UserRoleController extends Controller
     {
         $user = request()->user();
 
-        if (!$user) {
+        if (! $user) {
             return null;
         }
 

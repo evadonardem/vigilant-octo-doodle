@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Collection;
 
 class PurchaseOrderService
 {
-
     public function __construct(
         private PurchaseOrderRepository $repository
     ) {}

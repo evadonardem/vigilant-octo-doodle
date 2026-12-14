@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Models\Role;
 use App\Http\Requests\StoreRoleRequest;
+use App\Models\Role;
+use Illuminate\Http\Request;
 
 class RolesController extends Controller
 {
@@ -30,15 +30,14 @@ class RolesController extends Controller
     public function store(StoreRoleRequest $request)
     {
         return Role::create([
-          'id' => strtoupper($request->input('role_title')),
-          'description' => $request->input('role_description') ?: ''
+            'id' => strtoupper($request->input('role_title')),
+            'description' => $request->input('role_description') ?: '',
         ]);
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -46,7 +45,7 @@ class RolesController extends Controller
     {
         $role = Role::findOrFail($id);
         $role->update([
-          'description' => $request->input('role_description') ?: ''
+            'description' => $request->input('role_description') ?: '',
         ]);
 
         return response()->noContent();

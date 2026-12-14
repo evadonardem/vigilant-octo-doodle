@@ -30,7 +30,7 @@ class StoreJobContractRequest extends FormRequest
 
         $startDateRules = [
             'required',
-            'date',            
+            'date',
             function ($attribute, $value, $fail) use ($promodiser) {
                 $isExistJobContract = JobContract::where('promodiser_id', '=', $promodiser->id)
                     ->where(function ($query) use ($value) {
@@ -39,12 +39,12 @@ class StoreJobContractRequest extends FormRequest
                                 $query
                                     ->where('start_date', '<=', $value)
                                     ->where('end_date', '>=', $value);
-                            });                            
-                    })                    
+                            });
+                    })
                     ->get()
                     ->isNotEmpty();
                 if ($isExistJobContract) {
-                    $fail('The ' . $attribute . ' was overlapping with existing contract.');
+                    $fail('The '.$attribute.' was overlapping with existing contract.');
                 }
             },
         ];
@@ -69,15 +69,15 @@ class StoreJobContractRequest extends FormRequest
                                 $query
                                     ->where(function ($query) use ($value) {
                                         $query
-                                            ->where('start_date', '<=', $value);                                    
+                                            ->where('start_date', '<=', $value);
                                     })
                                     ->whereNull('end_date');
                             });
-                    })                    
+                    })
                     ->get()
                     ->isNotEmpty();
                 if ($isExistJobContract) {
-                    $fail('The ' . $attribute . ' was overlapping with existing contract.');
+                    $fail('The '.$attribute.' was overlapping with existing contract.');
                 }
             },
         ];
@@ -85,12 +85,12 @@ class StoreJobContractRequest extends FormRequest
         $rules = [
             'data.attributes.rate' => 'required|numeric',
         ];
-        if (!$isToPresent) {
+        if (! $isToPresent) {
             $startDateRules[] = 'before_or_equal:data.attributes.end_date';
             $rules['data.attributes.end_date'] = $endDateRules;
         } else {
             $startDateRules[] = function ($attribute, $value, $fail) use ($promodiser, $endDate) {
-                if (!$endDate) {                    
+                if (! $endDate) {
                     $isExistJobContract = JobContract::where('promodiser_id', '=', $promodiser->id)
                         ->where(function ($query) use ($value) {
                             $query
@@ -107,11 +107,11 @@ class StoreJobContractRequest extends FormRequest
                                     $query
                                         ->where(function ($query) use ($value) {
                                             $query
-                                                ->where('start_date', '>=', $value);                                    
+                                                ->where('start_date', '>=', $value);
                                         })
                                         ->whereNotNull('end_date');
                                 });
-                        })                        
+                        })
                         ->get()
                         ->isNotEmpty();
                     $isExistActiveJobContract = JobContract::where('promodiser_id', '=', $promodiser->id)
@@ -119,7 +119,7 @@ class StoreJobContractRequest extends FormRequest
                         ->get()
                         ->isNotEmpty();
                     if ($isExistJobContract) {
-                        $fail('The ' . $attribute . ' was overlapping with existing contract.');
+                        $fail('The '.$attribute.' was overlapping with existing contract.');
                     }
                     if ($isExistActiveJobContract) {
                         $fail('Only one active job contract allowed.');
@@ -128,7 +128,7 @@ class StoreJobContractRequest extends FormRequest
             };
         }
         $rules['data.attributes.start_date'] = $startDateRules;
-        
+
         return $rules;
     }
 }

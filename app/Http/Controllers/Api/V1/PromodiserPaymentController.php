@@ -12,15 +12,11 @@ class PromodiserPaymentController extends Controller
 {
     public function __construct(
         private PromodiserPaymentService $service
-    )
-    {
-
-    }
+    ) {}
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \App\Http\Requests\StorePromodiserPaymentRequest  $request
      * @return \Illuminate\Http\Response
      */
     public function store(StorePromodiserPaymentRequest $request, Promodiser $promodiser)

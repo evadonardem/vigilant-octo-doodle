@@ -8,8 +8,7 @@ class DeliveryReceiptPaymentRepository
 {
     public function __construct(
         protected DeliveryReceiptPayment $deliveryReceiptPayment
-    ) {
-    }
+    ) {}
 
     public function insertDeliveryReceiptPayment(array $paymentDetails): bool
     {

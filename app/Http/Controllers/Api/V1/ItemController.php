@@ -21,10 +21,10 @@ class ItemController extends Controller
         $search = $request->input('search') ?? [];
         $itemsQuery = Item::orderBy('name', 'asc');
 
-        if ($search && !empty($search['value'])) {
+        if ($search && ! empty($search['value'])) {
             $itemsQuery
-                ->where('code', 'like', '%' . $search['value'] . '%')
-                ->orWhere('name', 'like', '%' . $search['value'] . '%');
+                ->where('code', 'like', '%'.$search['value'].'%')
+                ->orWhere('name', 'like', '%'.$search['value'].'%');
         }
 
         if ($request->input('all')) {
@@ -35,7 +35,7 @@ class ItemController extends Controller
 
         $start = $request->input('start') ?? 0;
         $perPage = $request->input('length') ?? 10;
-        $page = ($start/$perPage) + 1;
+        $page = ($start / $perPage) + 1;
 
         Paginator::currentPageResolver(function () use ($page) {
             return $page;
@@ -65,7 +65,6 @@ class ItemController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Item  $item
      * @return \Illuminate\Http\Response
      */
     public function update(UpdateItemRequest $request, Item $item)
@@ -78,7 +77,6 @@ class ItemController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\Item  $item
      * @return \Illuminate\Http\Response
      */
     public function destroy(Item $item)

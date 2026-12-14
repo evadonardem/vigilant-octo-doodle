@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderExpense;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class PurchaseOrderExpenseController extends Controller
 {
@@ -65,13 +64,12 @@ class PurchaseOrderExpenseController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request, PurchaseOrder $purchaseOrder)
     {
         if (+$purchaseOrder->status->id === 3) {
-            abort(422, 'Cannot allocate expense. Purchase order status is ' . $purchaseOrder->status->name);
+            abort(422, 'Cannot allocate expense. Purchase order status is '.$purchaseOrder->status->name);
         }
 
         $attributes = $request->only(['name', 'amount_original']);
@@ -83,7 +81,6 @@ class PurchaseOrderExpenseController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\PurchaseOrderExpense  $purchaseOrderExpense
      * @return \Illuminate\Http\Response
      */
     public function show(PurchaseOrderExpense $purchaseOrderExpense)
@@ -94,7 +91,6 @@ class PurchaseOrderExpenseController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\PurchaseOrderExpense  $purchaseOrderExpense
      * @return \Illuminate\Http\Response
      */
     public function edit(PurchaseOrderExpense $purchaseOrderExpense)
@@ -105,14 +101,12 @@ class PurchaseOrderExpenseController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\PurchaseOrderExpense  $purchaseOrderExpense
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, PurchaseOrder $purchaseOrder, PurchaseOrderExpense $purchaseOrderExpense)
     {
         if (+$purchaseOrder->status->id === 3) {
-            abort(422, 'Cannot update purchase order allocated expense. Purchase order status is ' . $purchaseOrder->status->name);
+            abort(422, 'Cannot update purchase order allocated expense. Purchase order status is '.$purchaseOrder->status->name);
         }
 
         $attributes = $request->only('amount_actual');
@@ -127,13 +121,12 @@ class PurchaseOrderExpenseController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\PurchaseOrderExpense  $purchaseOrderExpense
      * @return \Illuminate\Http\Response
      */
     public function destroy(PurchaseOrder $purchaseOrder, PurchaseOrderExpense $purchaseOrderExpense)
     {
         if (+$purchaseOrder->status->id === 3) {
-            abort(422, 'Cannot delete purchase order allocated expense. Purchase order status is ' . $purchaseOrder->status->name);
+            abort(422, 'Cannot delete purchase order allocated expense. Purchase order status is '.$purchaseOrder->status->name);
         }
 
         if (+$purchaseOrderExpense->purchase_order_id === +$purchaseOrder->id) {

@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Http\Request;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Request;
 
 class GetAbsencesReportRequest extends FormRequest
 {
@@ -25,8 +25,8 @@ class GetAbsencesReportRequest extends FormRequest
     public function rules(Request $request)
     {
         $rules = [
-          'start_date' => 'required|date|before_or_equal:end_date',
-          'end_date' => 'required|date|before:now'
+            'start_date' => 'required|date|before_or_equal:end_date',
+            'end_date' => 'required|date|before:now',
         ];
 
         $type = $request->input('type');

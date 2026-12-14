@@ -9,8 +9,7 @@ class DeliveryReceiptPaymentService
 {
     public function __construct(
         private DeliveryReceiptPaymentRepository $deliveryReceiptPaymentRepository
-    ) {
-    }
+    ) {}
 
     public function createPayment(
         Store $store,

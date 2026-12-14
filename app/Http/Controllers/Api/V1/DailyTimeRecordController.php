@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Delivery;
+use App\Models\OvertimeRate;
+use App\Models\User;
 use App\Services\DeliveryService;
 use Carbon\Carbon;
 use Dingo\Api\Routing\Helpers;
-use App\Models\User;
-use App\Models\Delivery;
-use App\Models\OvertimeRate;
+use Illuminate\Http\Request;
 
 class DailyTimeRecordController extends Controller
 {
@@ -57,7 +57,7 @@ class DailyTimeRecordController extends Controller
             foreach ($data as $log) {
                 $user = User::where('biometric_id', $log['biometric_id'])->first();
 
-                if (!$user) {
+                if (! $user) {
                     continue;
                 }
 
@@ -87,7 +87,7 @@ class DailyTimeRecordController extends Controller
                         )
                         ->orderBy('effectivity_date', 'desc')
                         ->first();
-                    if (!$perHourRateAmount) {
+                    if (! $perHourRateAmount) {
                         $perHourRateAmount = $user->rates()
                             ->whereHas('type', function ($query) {
                                 $query->where('code', 'per_hour');
@@ -107,7 +107,7 @@ class DailyTimeRecordController extends Controller
                         )
                         ->orderBy('effectivity_date', 'desc')
                         ->first();
-                    if (!$perDeliveryRateAmount) {
+                    if (! $perDeliveryRateAmount) {
                         $perDeliveryRateAmount = $user->rates()
                             ->whereHas('type', function ($query) {
                                 $query->where('code', 'per_delivery');
@@ -136,32 +136,30 @@ class DailyTimeRecordController extends Controller
         // Create placeholders for DTRs having deliveries ONLY
         $startDate = Carbon::createFromFormat('Y-m-d', $request->input('start_date'));
         if ($biometricId) {
-            $deliveries = Delivery::
-                whereHas('user', function ($query) use ($biometricId) {
-                    $query->where('biometric_id', $biometricId);
-                })
+            $deliveries = Delivery::whereHas('user', function ($query) use ($biometricId) {
+                $query->where('biometric_id', $biometricId);
+            })
                 ->whereBetween(
                     'delivery_date',
                     [
                         $startDate->format('Y-m-d'),
-                        $endDate->format('Y-m-d')
+                        $endDate->format('Y-m-d'),
                     ]
                 )
                 ->get();
         } else {
-            $deliveries = Delivery::
-                whereBetween(
-                    'delivery_date',
-                    [
-                        $startDate->format('Y-m-d'),
-                        $endDate->format('Y-m-d')
-                    ]
-                )
+            $deliveries = Delivery::whereBetween(
+                'delivery_date',
+                [
+                    $startDate->format('Y-m-d'),
+                    $endDate->format('Y-m-d'),
+                ]
+            )
                 ->get();
         }
 
         foreach ($deliveries as $delivery) {
-            if (!array_key_exists($delivery->user->biometric_id, $dailyTimeRecord)) {
+            if (! array_key_exists($delivery->user->biometric_id, $dailyTimeRecord)) {
                 $perDeliveryRateAmount = $delivery->user->rates()
                     ->whereHas('type', function ($query) {
                         $query->where('code', 'per_delivery');
@@ -173,7 +171,7 @@ class DailyTimeRecordController extends Controller
                     )
                     ->orderBy('effectivity_date', 'desc')
                     ->first();
-                if (!$perDeliveryRateAmount) {
+                if (! $perDeliveryRateAmount) {
                     $perDeliveryRateAmount = $delivery->user->rates()
                         ->whereHas('type', function ($query) {
                             $query->where('code', 'per_delivery');
@@ -188,12 +186,12 @@ class DailyTimeRecordController extends Controller
                     'effective_per_delivery_rate' => $perDeliveryRateAmount
                         ? $perDeliveryRateAmount->amount : 0,
                     'logs' => [
-                        $delivery->delivery_date => []
+                        $delivery->delivery_date => [],
                     ],
                 ];
             } else {
                 if (
-                    !array_key_exists(
+                    ! array_key_exists(
                         $delivery->delivery_date,
                         $dailyTimeRecord[$delivery->user->biometric_id]['logs']
                     )
@@ -210,7 +208,7 @@ class DailyTimeRecordController extends Controller
             foreach ($deliveries as $coverageDate => $deliveryDetails) {
                 if (array_key_exists($biometricId, $dailyTimeRecord)) {
                     if (
-                        !array_key_exists(
+                        ! array_key_exists(
                             $coverageDate,
                             $dailyTimeRecord[$biometricId]['logs']
                         )
@@ -224,7 +222,7 @@ class DailyTimeRecordController extends Controller
                         'effective_per_hour_rate' => 0,
                         'effective_per_delivery_rate' => $deliveryDetails->effective_per_delivery_rate,
                         'logs' => [
-                            $coverageDate => []
+                            $coverageDate => [],
                         ],
                     ];
                 }
@@ -273,7 +271,7 @@ class DailyTimeRecordController extends Controller
                             )
                             ->orderBy('effectivity_date', 'desc')
                             ->first();
-                        if (!$perHourRateAmount) {
+                        if (! $perHourRateAmount) {
                             $perHourRateAmount = $user->rates()
                                 ->whereHas('type', function ($query) {
                                     $query->where('code', 'per_hour');
@@ -289,13 +287,13 @@ class DailyTimeRecordController extends Controller
                             $overtimeRate = OvertimeRate::whereHas('type', function ($query) {
                                 $query->where('code', 'normal_day');
                             })
-                            ->where(
-                                'effectivity_date',
-                                '<=',
-                                Carbon::createFromFormat('Y-m-d H:i:s', $logs[$i + 1])->format('Y-m-d')
-                            )
-                            ->orderBy('effectivity_date', 'desc')
-                            ->first();
+                                ->where(
+                                    'effectivity_date',
+                                    '<=',
+                                    Carbon::createFromFormat('Y-m-d H:i:s', $logs[$i + 1])->format('Y-m-d')
+                                )
+                                ->orderBy('effectivity_date', 'desc')
+                                ->first();
                             $timeInOut['per_hour_rate_amount_overtime'] = $overtimeRate
                                 ? $perHourRateAmount->amount * $overtimeRate->non_night_shift
                                 : $perHourRateAmount->amount;
@@ -387,7 +385,7 @@ class DailyTimeRecordController extends Controller
                     )
                     ->orderBy('effectivity_date', 'desc')
                     ->first();
-                if (!$perDeliveryRateAmount) {
+                if (! $perDeliveryRateAmount) {
                     $perDeliveryRateAmount = $user->rates()
                         ->whereHas('type', function ($query) {
                             $query->where('code', 'per_delivery');
@@ -402,7 +400,7 @@ class DailyTimeRecordController extends Controller
                     $totalDeliveries += $deliveryFromPO['deliveries'][$date->format('Y-m-d')]->no_of_deliveries;
                 }
 
-                $totalDeliveriesAmount  = $totalDeliveries * ($perDeliveryRateAmount ? $perDeliveryRateAmount->amount : 0);
+                $totalDeliveriesAmount = $totalDeliveries * ($perDeliveryRateAmount ? $perDeliveryRateAmount->amount : 0);
 
                 $meta['duration_total_hours'] += $totalInHours;
                 $meta['duration_total_hours_overtime'] += $totalInHoursOvetime;
@@ -412,7 +410,7 @@ class DailyTimeRecordController extends Controller
                 $meta['duration_total_deliveries'] += $totalDeliveries;
                 $meta['duration_total_deliveries_amount'] += $totalDeliveriesAmount;
                 $logs = [
-                    'date' => !is_null($date) ? $date->format('D, M d, Y') : null,
+                    'date' => ! is_null($date) ? $date->format('D, M d, Y') : null,
                     'time_in_out' => $entries,
                     'total_hours' => $totalInHours,
                     'total_hours_overtime' => $totalInHoursOvetime,

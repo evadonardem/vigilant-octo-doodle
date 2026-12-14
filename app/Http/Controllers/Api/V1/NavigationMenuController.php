@@ -9,6 +9,7 @@ use Illuminate\Foundation\Auth\User;
 class NavigationMenuController extends Controller
 {
     protected User $user;
+
     protected bool $isSuperAdmin;
 
     public function __construct(
@@ -59,7 +60,7 @@ class NavigationMenuController extends Controller
                         'is_visible' => $this->isSuperAdmin ||
                             $this->user->can('Create manual delivery logs'),
                     ],
-                ]
+                ],
             ],
             [
                 'label' => 'Compensation and Benefits',
@@ -92,7 +93,7 @@ class NavigationMenuController extends Controller
                 'label' => 'Sales Invoices',
                 'icon' => 'fa fa-folder',
                 'to' => '/sales-invoices',
-                'is_visible' => $this->isSuperAdmin ||$this->user->can('View sales invoice'),
+                'is_visible' => $this->isSuperAdmin || $this->user->can('View sales invoice'),
             ],
             [
                 'label' => 'Payments',
@@ -220,18 +221,20 @@ class NavigationMenuController extends Controller
                         'to' => '/settings/stores',
                         'is_visible' => $this->navigationMenuService->isVisible('settings/stores'),
                     ],
-                ]
+                ],
             ],
         ]);
 
         $links = $links->where('is_visible', true)->map(function ($link) {
             unset($link['is_visible']);
-            if (isset($link['links']) && !empty($link['links'])) {
+            if (isset($link['links']) && ! empty($link['links'])) {
                 $link['links'] = collect($link['links'])->where('is_visible', true)->map(function ($link) {
                     unset($link['is_visible']);
+
                     return $link;
                 })->values()->toArray();
             }
+
             return $link;
         })->values()->toArray();
 

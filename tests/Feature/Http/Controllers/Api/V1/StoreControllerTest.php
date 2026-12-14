@@ -7,20 +7,24 @@ use App\Models\Location;
 use App\Models\Store;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Sequence;
-use Tests\TestCase;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Tests\TestCase;
 
 class StoreControllerTest extends TestCase
 {
     use DatabaseTransactions;
 
     private $users = null;
+
     private $authToken = null;
+
     private $categories = null;
+
     private $locations = null;
+
     private $stores = null;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
         $this->users = User::factory()->count(100)->create();
@@ -37,9 +41,9 @@ class StoreControllerTest extends TestCase
      *
      * @return void
      */
-    public function testListStores()
+    public function test_list_stores()
     {
-        $response = $this->get('api/settings/stores?token=' . $this->authToken);
+        $response = $this->get('api/settings/stores?token='.$this->authToken);
         $response->assertStatus(200)
             ->assertJsonStructure([
                 'current_page',
@@ -53,9 +57,9 @@ class StoreControllerTest extends TestCase
      *
      * @return void
      */
-    public function testListAllStores()
+    public function test_list_all_stores()
     {
-        $response = $this->get('api/settings/stores?all=1&token=' . $this->authToken);
+        $response = $this->get('api/settings/stores?all=1&token='.$this->authToken);
         $response
             ->assertStatus(200)
             ->assertJsonStructure([
@@ -69,9 +73,9 @@ class StoreControllerTest extends TestCase
      *
      * @return void
      */
-    public function testListStoresWithSearchValue()
+    public function test_list_stores_with_search_value()
     {
-        $response = $this->get('api/settings/stores?search[value]=' . $this->stores->random()->name . '&token=' . $this->authToken);
+        $response = $this->get('api/settings/stores?search[value]='.$this->stores->random()->name.'&token='.$this->authToken);
         $response
             ->assertStatus(200)
             ->assertJsonStructure([
@@ -86,9 +90,9 @@ class StoreControllerTest extends TestCase
      *
      * @return void
      */
-    public function testListStoresFilterByCategory()
+    public function test_list_stores_filter_by_category()
     {
-        $response = $this->get('api/settings/stores?category_id=' . $this->stores->random()->category_id . '&token=' . $this->authToken);
+        $response = $this->get('api/settings/stores?category_id='.$this->stores->random()->category_id.'&token='.$this->authToken);
         $response
             ->assertStatus(200)
             ->assertJsonStructure([
@@ -103,13 +107,13 @@ class StoreControllerTest extends TestCase
      *
      * @return void
      */
-    public function testListStoresWithNoCategory()
+    public function test_list_stores_with_no_category()
     {
         $storeNoCategory = $this->stores->random();
         $storeNoCategory->category_id = null;
         $storeNoCategory->save();
 
-        $response = $this->get('api/settings/stores?category_id=0&token=' . $this->authToken);
+        $response = $this->get('api/settings/stores?category_id=0&token='.$this->authToken);
         $response
             ->assertStatus(200)
             ->assertJsonStructure([
@@ -124,13 +128,13 @@ class StoreControllerTest extends TestCase
      *
      * @return void
      */
-    public function testAddNewStoreWithExistingCategoryAndLocation()
+    public function test_add_new_store_with_existing_category_and_location()
     {
         $store = Store::factory()->make();
         $category = Category::factory()->create();
         $location = Location::factory()->create();
         $response = $this->post(
-            'api/settings/stores?token=' . $this->authToken,
+            'api/settings/stores?token='.$this->authToken,
             [
                 'code' => $store->code,
                 'name' => $store->name,
@@ -151,13 +155,13 @@ class StoreControllerTest extends TestCase
      *
      * @return void
      */
-    public function testAddNewStoreWithNewCategoryAndLocation()
+    public function test_add_new_store_with_new_category_and_location()
     {
         $store = Store::factory()->make();
         $category = Category::factory()->make();
         $location = Location::factory()->make();
         $response = $this->post(
-            'api/settings/stores?token=' . $this->authToken,
+            'api/settings/stores?token='.$this->authToken,
             [
                 'code' => $store->code,
                 'name' => $store->name,
@@ -180,11 +184,11 @@ class StoreControllerTest extends TestCase
      *
      * @return void
      */
-    public function testAddNewStoreMissingRequiredFields()
+    public function test_add_new_store_missing_required_fields()
     {
         $store = Store::factory()->make();
         $response = $this->post(
-            'api/settings/stores?token=' . $this->authToken,
+            'api/settings/stores?token='.$this->authToken,
             [
                 'code' => $store->code,
                 'name' => $store->name,
@@ -198,11 +202,11 @@ class StoreControllerTest extends TestCase
      *
      * @return void
      */
-    public function testShowStoreDetails()
+    public function test_show_store_details()
     {
         $store = $this->stores->random();
-        $response = $this->get('api/settings/stores/' .
-            $store->id . '?token=' . $this->authToken);
+        $response = $this->get('api/settings/stores/'.
+            $store->id.'?token='.$this->authToken);
         $response
             ->assertStatus(200)
             ->assertJsonStructure([
@@ -216,11 +220,11 @@ class StoreControllerTest extends TestCase
      *
      * @return void
      */
-    public function testDeleteStore()
+    public function test_delete_store()
     {
         $storeToDelete = $this->stores->random();
-        $response = $this->delete('api/settings/stores/' .
-            $storeToDelete->id . '?token=' . $this->authToken);
+        $response = $this->delete('api/settings/stores/'.
+            $storeToDelete->id.'?token='.$this->authToken);
         $response->assertStatus(204);
     }
 }

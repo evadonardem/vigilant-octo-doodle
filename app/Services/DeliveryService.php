@@ -24,15 +24,16 @@ class DeliveryService
                     });
             })
             ->whereHas('assignedStaff', function ($query) {
-				$query->where('include_deliveries_for_pay_periods', '=', 1);
-			})
-			->with(['assignedStaff' => function ($query) {
-				$query->where('include_deliveries_for_pay_periods', '=', 1);
-			}])
+                $query->where('include_deliveries_for_pay_periods', '=', 1);
+            })
+            ->with(['assignedStaff' => function ($query) {
+                $query->where('include_deliveries_for_pay_periods', '=', 1);
+            }])
             ->get()
             ->map(function ($purchaseOrder) use ($from, $to) {
                 $purchaseOrder->from = $purchaseOrder->from < $from ? $from : $purchaseOrder->from;
                 $purchaseOrder->to = $purchaseOrder->to > $to ? $to : $purchaseOrder->to;
+
                 return (object) [
                     'coverage_date' => $purchaseOrder->to,
                     'purchase_order_code' => $purchaseOrder->code,
@@ -70,7 +71,7 @@ class DeliveryService
                     )
                     ->orderBy('effectivity_date', 'desc')
                     ->first();
-                if (!$perDeliveryRateAmount) {
+                if (! $perDeliveryRateAmount) {
                     $perDeliveryRateAmount = $ratesQuery
                         ->whereHas('type', function ($query) {
                             $query->where('code', 'per_delivery');
@@ -78,6 +79,7 @@ class DeliveryService
                         ->orderBy('effectivity_date', 'desc')
                         ->first();
                 }
+
                 return (object) [
                     'coverage_date' => $coverageDate,
                     'no_of_deliveries' => $purchaseOrders->sum('no_of_deliveries'),

@@ -10,8 +10,8 @@ class AttendanceLog extends Model
     use HasFactory;
 
     protected $fillable = [
-      'biometric_id',
-      'biometric_name',
-      'biometric_timestamp'
+        'biometric_id',
+        'biometric_name',
+        'biometric_timestamp',
     ];
 }

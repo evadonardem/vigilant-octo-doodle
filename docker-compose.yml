@@ -1,6 +1,7 @@
 services:
   mysql:
-    image: "mysql:latest"
+    image: "mysql:8.0"
+    command: --default-authentication-plugin=mysql_native_password
     environment:
       - MYSQL_ROOT_PASSWORD=root
     networks:
@@ -10,13 +11,20 @@ services:
     volumes:
       - "./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro"
       - "mysql_data:/var/lib/mysql"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot", "--silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
 
   workspace:
     image: evadonardem/php-apache:latest
     domainname: localhost
     hostname: dev
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       database:
     ports:

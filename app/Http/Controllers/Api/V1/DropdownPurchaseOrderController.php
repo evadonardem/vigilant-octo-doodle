@@ -11,8 +11,7 @@ class DropdownPurchaseOrderController extends Controller
 {
     public function __construct(
         protected PurchaseOrderService $purchaseOrderService
-    ) {
-    }
+    ) {}
 
     public function index(Request $request)
     {
@@ -20,6 +19,7 @@ class DropdownPurchaseOrderController extends Controller
         $filters = $payload['filters'] ?? [];
 
         $purchaseOrders = $this->purchaseOrderService->getDropdownPurchaseOrders($filters);
+
         return DropdownPurchaseOrderResource::collection($purchaseOrders);
     }
 }

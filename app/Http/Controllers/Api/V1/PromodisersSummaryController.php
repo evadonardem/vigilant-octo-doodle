@@ -7,7 +7,6 @@ use App\Http\Requests\GetPromodisersSummaryRequest;
 use App\Http\Resources\PromodiserResource;
 use App\Services\PromodiserService;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Log;
 
 class PromodisersSummaryController extends Controller
 {
@@ -32,6 +31,7 @@ class PromodisersSummaryController extends Controller
         $paymentTo = $paymentSchedule ? $paymentSchedule->endOfMonth()->format('Y-m-d') : null;
 
         $promodisers = $this->service->getAllActivePromodisers($filterBy, $instanceId, $paymentType, $paymentFrom, $paymentTo);
+
         return PromodiserResource::collection($promodisers);
     }
 }

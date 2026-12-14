@@ -10,7 +10,6 @@ use App\Models\Location;
 use App\Models\Store;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
-use Illuminate\Support\Facades\DB;
 
 class StoreController extends Controller
 {
@@ -23,6 +22,7 @@ class StoreController extends Controller
 
     /**
      * Display a listing of the resource.
+     *
      * @return \Illuminate\Http\Response
      */
     public function index(Request $request)
@@ -33,13 +33,13 @@ class StoreController extends Controller
             ->with('category')
             ->with('location');
 
-        if ($search && !empty($search['value'])) {
+        if ($search && ! empty($search['value'])) {
             $storesQuery
-                ->where('code', 'like', '%' . $search['value'] . '%')
-                ->orwhere('name', 'like', '%' . $search['value'] . '%')
+                ->where('code', 'like', '%'.$search['value'].'%')
+                ->orwhere('name', 'like', '%'.$search['value'].'%')
                 ->orwhereJsonContains('tags', strtoupper($search['value']))
                 ->orWhereHas('location', function ($query) use ($search) {
-                    $query->where('name', 'like', '%' . $search['value'] . '%');
+                    $query->where('name', 'like', '%'.$search['value'].'%');
                 });
         }
 
@@ -62,7 +62,7 @@ class StoreController extends Controller
 
         $start = $request->input('start') ?? 0;
         $perPage = $request->input('length') ?? 10;
-        $page = ($start/$perPage) + 1;
+        $page = ($start / $perPage) + 1;
 
         Paginator::currentPageResolver(function () use ($page) {
             return $page;
@@ -85,7 +85,7 @@ class StoreController extends Controller
             $category->stores_count = $category->stores->count();
         });
 
-        $category = new Category();
+        $category = new Category;
         $category->id = 0;
         $category->name = 'NO CATEGORY';
         $category->stores_count = Store::whereNull('category_id')->count();
@@ -154,12 +154,12 @@ class StoreController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\Store  $store
      * @return \Illuminate\Http\Response
      */
     public function show(Store $store)
     {
         $store->loadMissing(['category', 'location']);
+
         return response()->json(['data' => $store]);
     }
 
@@ -167,7 +167,6 @@ class StoreController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Store  $store
      * @return \Illuminate\Http\Response
      */
     public function update(UpdateStoreRequest $request, Store $store)
@@ -217,7 +216,6 @@ class StoreController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\Store  $store
      * @return \Illuminate\Http\Response
      */
     public function destroy(Store $store)

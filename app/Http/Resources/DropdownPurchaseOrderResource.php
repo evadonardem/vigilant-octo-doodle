@@ -15,7 +15,7 @@ class DropdownPurchaseOrderResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'value' => (int)$this->id,
+            'value' => (int) $this->id,
             'label' => "{$this->code} ({$this->from} - {$this->to})",
         ];
     }

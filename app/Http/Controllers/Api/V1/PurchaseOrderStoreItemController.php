@@ -9,7 +9,6 @@ use App\Models\PurchaseOrderStoreItem;
 use App\Models\Store;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
-use Illuminate\Support\Facades\Log;
 
 class PurchaseOrderStoreItemController extends Controller
 {
@@ -20,13 +19,13 @@ class PurchaseOrderStoreItemController extends Controller
      */
     public function index(Request $request, PurchaseOrder $purchaseOrder, Store $store)
     {
-        if (!$purchaseOrder->stores->contains($store)) {
+        if (! $purchaseOrder->stores->contains($store)) {
             abort(422, 'Store not belong to PO.');
         }
 
         $start = $request->input('start') ?? 0;
         $perPage = $request->input('length') ?? 10;
-        $page = ($start/$perPage) + 1;
+        $page = ($start / $perPage) + 1;
 
         Paginator::currentPageResolver(function () use ($page) {
             return $page;
@@ -58,7 +57,7 @@ class PurchaseOrderStoreItemController extends Controller
             ->wherePivot('purchase_order_id', '=', $purchaseOrder->id)
             ->wherePivot('store_id', '=', $store->id)
             ->get();
-        
+
         $items = $storeItems->merge($purchaseOrderStoreItems)->unique();
 
         return response()->json(['data' => $items]);
@@ -67,7 +66,6 @@ class PurchaseOrderStoreItemController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  \App\Models\PurchaseOrderStoreItem  $purchaseOrderStoreItem
      * @return \Illuminate\Http\Response
      */
@@ -79,11 +77,11 @@ class PurchaseOrderStoreItemController extends Controller
             $purchaseOrder->status()->where('code', '=', 'approved')->count() > 0 &&
             array_key_exists('quantity_original', $attributes)
         ) {
-            abort(422, 'Cannot update original quantity for purchase order under ' . $purchaseOrder->status->name . ' status.');
+            abort(422, 'Cannot update original quantity for purchase order under '.$purchaseOrder->status->name.' status.');
         }
 
         if ($purchaseOrder->status()->where('code', '=', 'closed')->count() > 0) {
-            abort(422, 'Cannot update details for purchase order under ' . $purchaseOrder->status->name . ' status.');
+            abort(422, 'Cannot update details for purchase order under '.$purchaseOrder->status->name.' status.');
         }
 
         $item = $purchaseOrder
@@ -112,7 +110,7 @@ class PurchaseOrderStoreItemController extends Controller
     public function destroy(Request $request, PurchaseOrder $purchaseOrder, Store $store, Item $item)
     {
         if ($purchaseOrder->status()->whereIn('code', ['closed'])->count() > 0) {
-            abort(422, 'Cannot delete item for purchase order under ' . $purchaseOrder->status->name . ' status.');
+            abort(422, 'Cannot delete item for purchase order under '.$purchaseOrder->status->name.' status.');
         }
 
         $purchaseOrder
@@ -132,7 +130,7 @@ class PurchaseOrderStoreItemController extends Controller
                     'store_id' => $store->id,
                 ])
                 ->get()
-                ->count() == 0
+                ->count() == 0,
         ]);
     }
 
@@ -144,6 +142,7 @@ class PurchaseOrderStoreItemController extends Controller
             ->where('store_item_prices.item_id', '=', $itemId)
             ->where('store_item_prices.effectivity_date', '<=', $date)
             ->first();
+
         return $itemEffectivePrice ? $itemEffectivePrice->pivot->amount : 0;
     }
 }

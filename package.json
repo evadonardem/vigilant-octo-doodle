@@ -75,5 +75,8 @@
         "styled-components": "^6.0.7",
         "uuid": "^9.0.0",
         "yarn": "^1.22.19"
+    },
+    "overrides": {
+        "webpack": "5.99.8"
     }
 }

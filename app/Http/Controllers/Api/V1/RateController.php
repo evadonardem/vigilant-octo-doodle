@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
-use Illuminate\Pagination\Paginator;
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Models\Rate;
 use App\Models\RateType;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
 
 class RateController extends Controller
 {
@@ -20,7 +20,7 @@ class RateController extends Controller
     {
         $start = $request->input('start') ?? 0;
         $perPage = $request->input('length') ?? 10;
-        $page = ($start/$perPage) + 1;
+        $page = ($start / $perPage) + 1;
         $filters = $request->input('filters');
 
         Paginator::currentPageResolver(function () use ($page) {
@@ -36,17 +36,16 @@ class RateController extends Controller
     }
 
     /**
-    * Store a newly created resource in storage.
-    *
-    * @param  \Illuminate\Http\Request  $request
-    * @return \Illuminate\Http\Response
-    */
+     * Store a newly created resource in storage.
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function store(Request $request, $userId)
     {
         $attributes = $request->only([
             'type',
             'effectivity_date',
-            'amount'
+            'amount',
         ]);
 
         $user = User::find($userId);

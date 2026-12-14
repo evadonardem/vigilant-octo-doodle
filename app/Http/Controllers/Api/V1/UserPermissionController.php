@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserPermissionResource;
 use App\Repositories\UserPermissionRepository;
@@ -22,7 +21,7 @@ class UserPermissionController extends Controller
     {
         $user = request()->user();
 
-        if (!$user) {
+        if (! $user) {
             return null;
         }
 

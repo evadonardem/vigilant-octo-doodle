@@ -8,7 +8,6 @@ use App\Http\Requests\UpdateJobContractRequest;
 use App\Models\JobContract;
 use App\Models\Promodiser;
 use App\Models\Store;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 
@@ -21,6 +20,7 @@ class StorePromodiserJobContractController extends Controller
         $this->middleware('can:Update existing store promodiser')->only('update');
         $this->middleware('can:Delete or unregister store promodiser')->only('destroy');
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -47,13 +47,12 @@ class StorePromodiserJobContractController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \App\Http\Requests\StoreJobContractRequest  $request
      * @return \Illuminate\Http\Response
      */
     public function store(StoreJobContractRequest $request, Store $store, Promodiser $promodiser)
     {
-    	$attributes = $request->input('data.attributes');
-    	$promodiser->jobContracts()->create($attributes);
+        $attributes = $request->input('data.attributes');
+        $promodiser->jobContracts()->create($attributes);
 
         return response()->noContent();
     }
@@ -61,8 +60,6 @@ class StorePromodiserJobContractController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \App\Http\Requests\UpdateJobContractRequest  $request
-     * @param  \App\Models\JobContract  $jobContract
      * @return \Illuminate\Http\Response
      */
     public function update(UpdateJobContractRequest $request, Store $store, Promodiser $promodiser, JobContract $jobContract)
@@ -77,7 +74,6 @@ class StorePromodiserJobContractController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\JobContract  $jobContract
      * @return \Illuminate\Http\Response
      */
     public function destroy(Request $request, Store $store, Promodiser $promodiser, JobContract $jobContract)
@@ -85,6 +81,7 @@ class StorePromodiserJobContractController extends Controller
 
         if ($jobContract->promodiser->id === $promodiser->id && $jobContract->promodiser->store->id === $store->id) {
             $jobContract->delete();
+
             return response()->noContent();
         }
 

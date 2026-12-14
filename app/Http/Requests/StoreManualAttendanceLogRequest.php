@@ -26,15 +26,15 @@ class StoreManualAttendanceLogRequest extends FormRequest
     public function rules(Request $request)
     {
         return [
-          'biometric_id' => 'required',
-          'log_date' => ['required', 'date', 'before:now',
-              Rule::unique('manual_attendance_logs')->where(function ($query) use ($request) {
-                  $query->where('log_date', $request->input('log_date'))
-                    ->where('biometric_id', $request->input('biometric_id'));
-              })],
-          'time_in' => 'required|date_format:H:i|before:time_out',
-          'time_out' => 'required|date_format:H:i|after:time_in',
-          'reason' => 'required'
+            'biometric_id' => 'required',
+            'log_date' => ['required', 'date', 'before:now',
+                Rule::unique('manual_attendance_logs')->where(function ($query) use ($request) {
+                    $query->where('log_date', $request->input('log_date'))
+                        ->where('biometric_id', $request->input('biometric_id'));
+                })],
+            'time_in' => 'required|date_format:H:i|before:time_out',
+            'time_out' => 'required|date_format:H:i|after:time_in',
+            'reason' => 'required',
         ];
     }
 }

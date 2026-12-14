@@ -73,19 +73,19 @@ class PromodiserRepository
         }
 
         return $queryAllActivePromodisers->with(['jobContracts' => function ($query) use ($currentDate) {
-                $query
-                    ->where(function ($query) use ($currentDate) {
-                        $query
-                            ->where('start_date', '<=', $currentDate)
-                            ->whereNull('end_date');
-                    })
-                    ->orWhere(function ($query) use ($currentDate) {
-                        $query
-                            ->where('start_date', '<=', $currentDate)
-                            ->where('end_date', '>=', $currentDate)
-                            ->whereNotNull('end_date');
-                    });
-            }])
+            $query
+                ->where(function ($query) use ($currentDate) {
+                    $query
+                        ->where('start_date', '<=', $currentDate)
+                        ->whereNull('end_date');
+                })
+                ->orWhere(function ($query) use ($currentDate) {
+                    $query
+                        ->where('start_date', '<=', $currentDate)
+                        ->where('end_date', '>=', $currentDate)
+                        ->whereNotNull('end_date');
+                });
+        }])
             ->with('store.category')
             ->with('store.location')
             ->with('ratings')
@@ -100,8 +100,9 @@ class PromodiserRepository
     {
         try {
             $promodiser->ratings()->attach($ratingId);
-        } catch (QueryExecuted | Exception $e) {
+        } catch (QueryExecuted|Exception $e) {
             Log::debug($e->getMessage());
+
             return false;
         }
 

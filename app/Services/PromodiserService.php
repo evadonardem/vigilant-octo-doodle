@@ -7,7 +7,6 @@ use App\Repositories\PromodiserRepository;
 
 class PromodiserService
 {
-
     public function __construct(
         private PromodiserRepository $repository
     ) {}

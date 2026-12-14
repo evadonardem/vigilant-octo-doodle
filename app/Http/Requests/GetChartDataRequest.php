@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Http\Request;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Request;
 
 class GetChartDataRequest extends FormRequest
 {
@@ -25,8 +25,8 @@ class GetChartDataRequest extends FormRequest
     public function rules(Request $request)
     {
         $rules = [
-          'from' => 'required|date|before_or_equal:to',
-          'to' => 'required|date'
+            'from' => 'required|date|before_or_equal:to',
+            'to' => 'required|date',
         ];
 
         if ($request->has('stores')) {

@@ -16,8 +16,8 @@ while true; do
       docker-compose pull
       docker-compose exec workspace bash -c "composer update -o"
       docker-compose exec workspace bash -c "vendor/bin/phing configure-environment"
-      docker-compose exec workspace bash -c "npm update"
-      docker-compose exec workspace bash -c "npm audit fix"
+      # docker-compose exec workspace bash -c "npm update"
+      # docker-compose exec workspace bash -c "npm audit fix"
       docker-compose exec workspace bash -c "npm run development"
       break;;
     2 )
@@ -25,8 +25,8 @@ while true; do
       docker-compose pull
       docker-compose exec workspace bash -c "composer update -o"
       docker-compose exec workspace bash -c "vendor/bin/phing configure-environment"
-      docker-compose exec workspace bash -c "npm update"
-      docker-compose exec workspace bash -c "npm audit fix"
+      # docker-compose exec workspace bash -c "npm update"
+      # docker-compose exec workspace bash -c "npm audit fix"
       docker-compose exec workspace bash -c "npm run development"
       break;;
     3 )

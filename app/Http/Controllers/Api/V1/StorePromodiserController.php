@@ -38,9 +38,9 @@ class StorePromodiserController extends Controller
         $storesQuery = Promodiser::where('store_id', '=', $store->id)
             ->orderBy('name', 'asc');
 
-        if ($search && !empty($search['value'])) {
+        if ($search && ! empty($search['value'])) {
             $storesQuery->where(function ($query) use ($search) {
-                $query->where('name', 'like', '%' . $search['value'] . '%');
+                $query->where('name', 'like', '%'.$search['value'].'%');
             });
         }
 
@@ -66,13 +66,13 @@ class StorePromodiserController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\Store  $store
      * @return \Illuminate\Http\Response
      */
     public function show(Store $store, Promodiser $promodiser)
     {
         if ($store->promodisers->contains($promodiser)) {
             $promodiser->store;
+
             return response()->json(['data' => $promodiser]);
         }
 
@@ -83,7 +83,6 @@ class StorePromodiserController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Store  $store
      * @return \Illuminate\Http\Response
      */
     public function update(UpdatePromodiserRequest $request, Store $store, Promodiser $promodiser)
@@ -100,7 +99,6 @@ class StorePromodiserController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\Store  $store
      * @return \Illuminate\Http\Response
      */
     public function destroy(Store $store, Promodiser $promodiser)

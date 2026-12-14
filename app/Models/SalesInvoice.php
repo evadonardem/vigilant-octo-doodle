@@ -10,17 +10,18 @@ class SalesInvoice extends Model
     use HasFactory;
 
     protected $fillable = [
-         'booklet_no',
-         'invoice_no',
-         'category_id',
-         'date_countered',
-         'from',
-         'to',
-         'total_sales',
-         'vat_rate',
+        'booklet_no',
+        'invoice_no',
+        'category_id',
+        'date_countered',
+        'from',
+        'to',
+        'total_sales',
+        'vat_rate',
     ];
 
     protected $totalSales = 0;
+
     protected $appends = [
         'total_sales',
         'vat_amount',
