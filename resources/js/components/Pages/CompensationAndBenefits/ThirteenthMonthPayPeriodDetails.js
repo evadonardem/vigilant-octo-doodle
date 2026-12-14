@@ -1,6 +1,6 @@
 import { Breadcrumb, Card } from 'react-bootstrap';
 import { Link, useParams } from 'react-router-dom';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import cookie from 'react-cookies';
 import sanitize from 'sanitize-filename';
 import Directory from '../../Generic/Directory';
@@ -33,14 +33,14 @@ const ThirteenthMonthPayPeriodDetails = () => {
     const [from, setFrom] = useState(null);
     const [to, setTo] = useState(null);
 
+    // DataTables export button callbacks are registered once on mount,
+    // so they must read the latest values through refs instead of state.
+    const fromRef = useRef(null);
+    const toRef = useRef(null);
+
     const initExportTitle = () =>
     {
-        const {
-            from,
-            to,
-        } = this.state;
-
-        return `13th Month Pay (From: ${from} To: ${to})`;
+        return `13th Month Pay (From: ${fromRef.current} To: ${toRef.current})`;
     };
 
     const initExportFilename = () =>
@@ -150,6 +150,8 @@ const ThirteenthMonthPayPeriodDetails = () => {
         axios.get(`${apiBaseUrl}/thirteenth-month-pay-periods/${thirteenthMonthPayPeriodId}?token=${token}`)
             .then((response) => {
                 const { data: payPeriod } = response.data;
+                fromRef.current = payPeriod.from;
+                toRef.current = payPeriod.to;
                 setFrom(payPeriod.from);
                 setTo(payPeriod.to);
             })
